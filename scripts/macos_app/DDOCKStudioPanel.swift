@@ -186,7 +186,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate,
         let contentRect = NSRect(x: 0, y: 0, width: 1440, height: 920)
         window = NSWindow(
             contentRect: contentRect,
-            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            // No .fullSizeContentView: the web view would extend under the title bar
+            // and swallow the mouse events, so the window could not be dragged.
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
