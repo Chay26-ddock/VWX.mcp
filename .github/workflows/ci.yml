@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mcp-server-tests:
+    name: MCP server tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        working-directory: mcp_server
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: mcp_server/uv.lock
+      - name: Install (lockfile must be up to date)
+        run: uv sync --locked --all-extras --python ${{ matrix.python }}
+      - name: Run tests
+        run: uv run --locked --all-extras --python ${{ matrix.python }} pytest -q
+
+  repo-checks:
+    name: Version consistency + runtime Python 3.9 syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+      - name: All version copies match
+        run: python3 scripts/bump_version.py --check
+      - name: vw_runtime compiles on Python 3.9 (Vectorworks' embedded interpreter)
+        run: uv run --no-project --python 3.9 python -I -m compileall -q vw_runtime

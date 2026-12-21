@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# C++ plugin build & release artifacts
+plugin/build/
+plugin/build-*/
+dist/
+*.o
+*.dSYM/
+VectorworksMCP.vwlibrary/
+
+# Python virtual environments & caches (keep mcp_server/uv.lock tracked!)
+.venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Local backup files
+*.bak.*
+
+# Local developer credentials (never commit)
+plugin/CredentialsVectorworksMCP.json
+plugin/Credentials*.json
