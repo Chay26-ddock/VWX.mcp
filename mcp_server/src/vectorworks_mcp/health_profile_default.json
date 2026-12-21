@@ -1,0 +1,88 @@
+{
+  "name": "D/DOCK default (NL-SfB)",
+  "thresholds": {
+    "far_from_origin_m": 1000,
+    "short_mm": 5,
+    "wall_gap_mm": 50,
+    "duplicate_tol_mm": 1,
+    "identical_groups_min": 3,
+    "space_overlap_m2": 0.05,
+    "heavy_layer_objects": 5000
+  },
+  "naming": {
+    "class_regex": "^\\d{2}(\\.\\d+)? [A-Z0-9 &/+().,'-]+-.+$",
+    "class_exempt": ["None", "Dimension", "Plumbing-Fixtures", "Space Data Tag", "Data Tag", "NonPlot", "Viewport"],
+    "class_exempt_prefixes": ["Data Tag", "Space-", "Spaces-", "Annotation", "Sheet"],
+    "layer_regex": "^(\\d{2}-.+|\\s*LEGEND|-+|Sheet.*)$"
+  },
+  "placeholders": ["", "-", "--", "?", "tbd", "tbc", "n/a", "na", "xxx", "type 1", "generic", "default", "untitled", "none", "0"],
+  "schedules": [
+    {
+      "id": "rooms",
+      "label": "Rooms (Spaces)",
+      "match": {"pio": ["Space"]},
+      "mark": "Number",
+      "fields": [
+        {"label": "Number", "any": ["Number", "11_Number"]},
+        {"label": "Name", "any": ["11_Name", "Name"]},
+        {"label": "Net area (m²)", "calc": "area_m2"},
+        {"label": "Floor finish", "any": ["11_Floor Finish", "Floor Finish", "FloorFinish"]},
+        {"label": "Wall finish", "any": ["11_Wall Finish", "Wall Finish", "WallFinish"]},
+        {"label": "Ceiling finish", "any": ["11_Ceiling Finish", "Ceiling Finish", "CeilingFinish"]},
+        {"label": "Occupants", "any": ["11_Occupant Count", "Occupants", "OccupantCount"]}
+      ]
+    },
+    {
+      "id": "doors",
+      "label": "Doors & glazing",
+      "match": {"pio": ["Door", "Window"]},
+      "mark": "Mark",
+      "fields": [
+        {"label": "Mark", "any": ["IDLabel", "Mark", "ID"]},
+        {"label": "Size (mm)", "calc": "size_mm"},
+        {"label": "Host wall", "calc": "host_wall"},
+        {"label": "Fire rating", "any": ["FireRating", "Fire Rating", "FireRat"]},
+        {"label": "Hardware set", "any": ["HardwareSet", "Hardware Set", "Hardware"]}
+      ]
+    },
+    {
+      "id": "walls",
+      "label": "Walls & partitions",
+      "match": {"type": ["wall"]},
+      "fields": [
+        {"label": "Length (m)", "calc": "length_m"},
+        {"label": "Thickness (mm)", "calc": "thickness_mm"},
+        {"label": "Type mark", "any": ["TypeMark", "Type Mark", "Wall Type", "WallType"]},
+        {"label": "Fire rating", "any": ["FireRating", "Fire Rating"]},
+        {"label": "Acoustic (Rw)", "any": ["AcousticRating", "Acoustic Rating", "Rw"]}
+      ]
+    },
+    {
+      "id": "ffe",
+      "label": "FF&E",
+      "match": {"type": ["symbol"], "class_regex": "^(72|74|79|82) "},
+      "mark": "Mark",
+      "fields": [
+        {"label": "Mark", "any": ["Mark", "Tag", "ID"]},
+        {"label": "Item", "calc": "symbol"},
+        {"label": "Size (mm)", "calc": "size_mm"},
+        {"label": "Manufacturer", "any": ["Manufacturer", "Fabrikant", "Brand"]},
+        {"label": "Product code", "any": ["Model", "Product Code", "ProductCode", "Article", "Artikelnummer"]},
+        {"label": "Finish", "any": ["Finish", "Upholstery", "Afwerking"]},
+        {"label": "Status", "any": ["Status", "Procurement Status", "Existing/New"]}
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "match": [{"pio": ["Lighting Device"]}, {"type": ["symbol"], "class_regex": "^63 "}],
+      "mark": "Mark",
+      "fields": [
+        {"label": "Type mark", "any": ["Type Mark", "TypeMark", "Mark", "Unit Number"]},
+        {"label": "Wattage", "any": ["Wattage", "Power", "Watts"]},
+        {"label": "Lumen", "any": ["Lumens", "Lumen", "Lumen Output"]},
+        {"label": "Colour temp. (K)", "any": ["Color Temperature", "Colour Temperature", "CCT", "Kelvin"]}
+      ]
+    }
+  ]
+}

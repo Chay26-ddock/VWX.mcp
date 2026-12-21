@@ -1,0 +1,2179 @@
+<div class="app-shell">
+  <!-- ==================== LEFT SIDEBAR ==================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true" title="D/DOCK">
+        <svg width="24" height="15" viewBox="0 0 220 136" fill="currentColor">
+          <path fill-rule="evenodd" d="M3 4 H44.5 A64.5 64.5 0 0 1 44.5 133 H3 Z M28 30 V107 H45 A39 38.5 0 0 0 45 30 Z"/>
+          <polygon points="187,4 216,4 140,133 111,133"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Studio Panel</div>
+        <div class="brand-sub">D/DOCK · v__VERSION__</div>
+      </div>
+    </div>
+
+    <div class="ui-mode-wrap" title="Switch between Simple (Inspect &amp; Review, Clean Drawing, Schedules &amp; FF&amp;E) and full BIM interface">
+      <div class="seg ui-mode-seg" id="uiModeSeg" role="tablist" aria-label="Interface Mode">
+        <button type="button" data-ui-mode="simple" role="tab" aria-selected="false">Simple</button>
+        <button type="button" data-ui-mode="bim" role="tab" aria-selected="true" class="active">BIM</button>
+      </div>
+    </div>
+
+    <nav class="nav-list" id="sidebarNav">
+      <div class="nav-group-label">Inspect &amp; Review</div>
+      <button class="nav-item active" data-section="statistics">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16"/><rect x="6" y="10" width="3" height="6" rx="1"/><rect x="11" y="6" width="3" height="10" rx="1"/><rect x="16" y="12" width="3" height="4" rx="1"/></svg>
+        <span>Statistics</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="health">
+        <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <span>Model Health</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="viewport">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Preview &amp; RFI</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="planning">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M3 10h18"/><path d="M8 14h3"/><path d="M13 14h3"/><path d="M8 17h5"/></svg>
+        <span>Planning</span>
+        <span class="nav-beta">beta</span>
+      </button>
+
+      <div class="nav-group-label nav-sep">Author &amp; Annotate</div>
+      <button class="nav-item" data-section="drawing" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><path d="M3 17h18"/><path d="M5 14v6"/><path d="M19 14v6"/><path d="M4 9l5-5 11 11"/></svg>
+        <span>Drawing &amp; Dim</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="clean">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M6 12h12"/><path d="M9 17h6"/></svg>
+        <span>Clean Drawing</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="schedules">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 10v10"/></svg>
+        <span>Schedules</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="dataqa" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Data QA &amp; Sync</span>
+        <span class="nav-beta">beta</span>
+      </button>
+
+      <div class="nav-group-label nav-sep" data-bim-only="true">Sheets &amp; Delivery</div>
+      <button class="nav-item" data-section="viewports" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 14v6"/><path d="M14 17h6"/></svg>
+        <span>Sheets &amp; Viewports</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="publish" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+        <span>Publish &amp; Export</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="handover" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span>Handover Pipeline</span>
+        <span class="nav-beta">beta</span>
+      </button>
+      <button class="nav-item" data-section="audits" data-bim-only="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6l4 4-4 4"/><path d="M11 14h9"/><rect x="2" y="3" width="20" height="18" rx="2"/></svg>
+        <span>Audits &amp; Console</span>
+        <span class="nav-beta">beta</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-status">
+      <div class="status-head">
+        <span class="status-pill"><span class="dot" id="connDot"></span><span id="connLabel">Connecting…</span></span>
+        <button class="sidebar-refresh" id="btnRefreshStatus" title="Refresh bridge status">Sync</button>
+      </div>
+      <div class="status-doc" id="statusDocName">No active document</div>
+      <div class="status-meta" id="statusMeta">127.0.0.1 · checking bridge</div>
+      <div class="sidebar-actions">
+        <button class="sidebar-refresh" id="btnUndo" title="Undo last step in Vectorworks">↶ Undo</button>
+        <button class="sidebar-refresh" id="btnRedo" title="Redo last undone step in Vectorworks">↷ Redo</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <div class="main-wrap">
+  <header class="top-bar" id="topContextBar">
+    <div class="top-bar-left">
+      <div class="top-doc-pill" title="Active Vectorworks document">
+        <span class="dot" id="topConnDot"></span>
+        <span class="top-doc-name" id="topDocName">No document</span>
+      </div>
+      <span class="badge badge-warn hidden" id="topDemoBadge" title="Read-only demo sandbox with sample D/DOCK data">DEMO SANDBOX</span>
+      <label class="lbl" for="topLayerSel" style="margin:0;">Layer</label>
+      <select id="topLayerSel" class="top-layer-sel" title="Switch active Vectorworks layer immediately"></select>
+    </div>
+    <div class="top-bar-right">
+      <button type="button" class="cmd-k-btn" id="btnCmdPalette" title="Quick jump or run any command">
+        <span>Jump to action…</span>
+        <span class="kbd">⌘K</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnPresetsOpen" title="Load, save, or share Studio Presets">Presets</button>
+      <button type="button" class="btn btn-sm" id="btnTopGuide" title="Interactive step-by-step guide for the current tool (Shortcut: ?)">? Guide</button>
+      <button type="button" class="user-pill-btn" id="btnUserWorkspace" title="My Saved Projects, User History &amp; Switch Profile">
+        <span class="user-pill-dot" id="topUserInitials">G</span>
+        <span id="topUserName">Guest</span>
+      </button>
+      <button type="button" class="btn btn-sm" id="btnTopCapture" title="Capture live Vectorworks view">Capture</button>
+      <button type="button" class="btn btn-sm" id="btnThemeToggle" title="Toggle Studio Light / Dark theme">Dark</button>
+    </div>
+  </header>
+  <div class="doc-switch-bar" id="docSwitchBanner">
+    <span id="docSwitchText">Active document changed in Vectorworks — cached tabs refreshed.</span>
+    <button type="button" class="btn btn-sm" id="btnDocSwitchDismiss">Dismiss</button>
+  </div>
+  <main class="main">
+
+    <!-- ========== 1. STATISTICS (DEFAULT LANDING VIEW) ========== -->
+    <section class="section-view active" id="sec-statistics">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Drawing Statistics</h1>
+          <p class="page-sub" id="statsDocSub">Architectural &amp; interior KPIs with per-metric provenance and version deltas</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnStatsRefresh">Load Statistics</button>
+          <button class="btn" id="btnStatsCopyNote">Copy Note</button>
+          <button class="btn btn-primary" id="btnStatsSnapshot">Save Snapshot</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span class="lbl">Area Standard</span>
+          <div class="seg" id="areaStdSeg">
+            <button class="active" data-std="NEN 2580">NEN 2580</button>
+            <button data-std="BOMA">BOMA</button>
+            <button data-std="IPMS">IPMS</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <div class="field-inline">
+            <label class="lbl" for="inPlannedFte">FTE</label>
+            <input type="number" id="inPlannedFte" min="1" placeholder="e.g. 60" style="width:82px">
+          </div>
+          <div class="field-inline">
+            <label class="lbl" for="inGfaOverride">GFA m²</label>
+            <input type="number" id="inGfaOverride" min="1" step="0.1" placeholder="Auto" style="width:86px">
+          </div>
+          <div class="field-inline">
+            <label class="lbl" for="inSnapLabel">Label</label>
+            <input type="text" id="inSnapLabel" placeholder="e.g. Schematic v2" style="width:136px">
+          </div>
+        </div>
+      </div>
+
+      <div id="statsAlert"></div>
+
+      <!-- Headline KPI Row (6 Cards) -->
+      <div class="kpi-grid" id="headlineKpiGrid">
+        <div class="kpi-card"><div class="kpi-label">GFA / NUA</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">Seats &amp; Density</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">Rooms</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">FF&amp;E Inventory</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">Completeness</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+        <div class="kpi-card"><div class="kpi-label">Version Delta</div><div class="kpi-val">—</div><div class="kpi-sub">Click Load Statistics</div></div>
+      </div>
+
+      <!-- Visual Charts Row (Zero-Dep Inline SVG) -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="donutTitle">Area by Function</h2>
+              <div class="card-sub" id="donutSub">Distribution across detected spaces</div>
+            </div>
+            <div class="seg" id="donutModeSeg">
+              <button class="active" data-mode="area">Area Split</button>
+              <button data-mode="dim">2D / 3D Split</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="donutChartHost">
+            <div class="muted">Waiting for drawing data…</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title" id="barTitle">FF&amp;E by Category</h2>
+              <div class="card-sub" id="barSub">Placed furniture &amp; fittings inventory</div>
+            </div>
+            <div class="seg" id="barModeSeg">
+              <button class="active" data-mode="ffe">FF&amp;E</button>
+              <button data-mode="rooms">Rooms</button>
+            </div>
+          </div>
+          <div id="barChartHost" style="min-height:210px; display:flex; align-items:center; justify-content:center;">
+            <div class="muted">Waiting for drawing data…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8-Tab Detail Switcher -->
+      <div class="card">
+        <div class="card-head">
+          <div class="seg seg-wrap" id="statsTabSeg">
+            <button class="active" data-tab="space">1. Space &amp; Area</button>
+            <button data-tab="capacity">2. Capacity</button>
+            <button data-tab="ffe">3. FF&amp;E</button>
+            <button data-tab="finishes">4. Finishes &amp; Walls</button>
+            <button data-tab="mep">5. Lighting &amp; MEP</button>
+            <button data-tab="sustainability">6. Sustainability</button>
+            <button data-tab="health">7. Model Health</button>
+            <button data-tab="history">8. Version History</button>
+          </div>
+        </div>
+        <div id="statsTabContent">
+          <div class="muted">Click Refresh to load live statistics from Vectorworks 2026.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODEL HEALTH ========== -->
+    <section class="section-view" id="sec-health">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Model Health</h1>
+          <p class="page-sub" id="hlSub">Read-only check of the open drawing: coordinates, geometry, walls &amp; openings, data &amp; naming, file size. Nothing is changed.</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnHealthReport" disabled>Download report</button>
+          <button class="btn btn-primary" id="btnHealthRun">Run check</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="hlScores">
+        <div class="kpi-card"><div class="kpi-label">Overall</div><div class="kpi-val">—</div><div class="kpi-sub">Not run yet</div></div>
+      </div>
+
+      <div class="card hidden" id="hlTrendCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Score History</h2>
+            <div class="card-sub" id="hlTrendSub">Overall health score across recent checks</div>
+          </div>
+        </div>
+        <div id="hlTrendHost"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Findings</h2>
+            <div class="card-sub" id="hlFindSub">Most severe first. Select or zoom to the objects in Vectorworks.</div>
+          </div>
+          <div class="row">
+            <select id="hlFilterSev"><option value="">All severities</option><option value="error">Errors</option><option value="warning">Warnings</option><option value="info">Info</option></select>
+            <select id="hlFilterCat"><option value="">All categories</option></select>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="studio-tbl">
+            <thead><tr><th>Severity</th><th>Finding</th><th>Objects</th><th>Layers</th><th></th></tr></thead>
+            <tbody id="hlFindings"><tr><td colspan="5" class="muted">Click <strong>Run check</strong> to inspect the active drawing.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Schedule completeness</h2>
+            <div class="card-sub" id="hlProfile">Required fields per schedule come from the studio profile (~/.vectorworks-mcp/health-profile.json).</div>
+          </div>
+          <select id="hlSchedSel"></select>
+        </div>
+        <div class="row mb-12" id="hlSchedSummary"></div>
+        <div class="tbl-wrap">
+          <table class="studio-tbl">
+            <thead id="hlSchedHead"></thead>
+            <tbody id="hlSchedBody"><tr><td class="muted">Run the check first.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2. VIEWPORT & CAMERA ========== -->
+    <section class="section-view" id="sec-viewport">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Viewport &amp; Camera</h1>
+          <p class="page-sub">Live PNG preview, standard views, render modes, and fit-to-objects controls</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnFitObjects">Fit to Objects</button>
+          <button class="btn" id="btnCaptureWithVp">Update VPs + Capture</button>
+          <button class="btn btn-primary" id="btnCaptureNow">Capture Now</button>
+        </div>
+      </div>
+
+      <div class="toolbar" id="vcNavToolbar">
+        <div class="toolbar-group">
+          <label class="lbl" for="vcActiveLayer">Active Layer</label>
+          <select id="vcActiveLayer" style="min-width:210px;max-width:300px;"></select>
+          <button class="btn btn-sm" id="btnVcSwitchLayer">Switch</button>
+          <button class="btn btn-sm" id="btnVcSwitchCapture">Switch + Capture</button>
+        </div>
+        <div class="toolbar-group">
+          <span class="lbl">Saved Views</span>
+          <div class="row" id="vcSavedViews"><span class="muted" style="font-size:12px;">Syncing…</span></div>
+        </div>
+      </div>
+
+      <div class="rfi-split mb-12">
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Live Viewport Preview</h2>
+              <div class="card-sub" id="vpPreviewMeta">Click Capture Now to grab the active Vectorworks view</div>
+            </div>
+            <div class="row" id="rfiMarkupBar" style="gap:6px;">
+              <div class="seg" id="markupToolSeg">
+                <button class="active" data-tool="none">View</button>
+                <button data-tool="arrow">Arrow</button>
+                <button data-tool="box">Box</button>
+                <button data-tool="circle">Circle</button>
+                <button data-tool="free">Pen</button>
+                <button data-tool="text">Text</button>
+              </div>
+              <div class="seg" id="markupSizeSeg" title="Stroke thickness">
+                <button data-size="0.65">S</button>
+                <button class="active" data-size="1">M</button>
+                <button data-size="1.65">L</button>
+              </div>
+              <div class="row" style="gap:5px;" id="markupColorBar">
+                <label class="markup-color-picker" title="Select markup / pen color">
+                  <input type="color" id="markupColorInput" value="#111111" aria-label="Select markup color">
+                  <span class="mono" id="markupColorHex">#111111</span>
+                </label>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnMarkupUndo" disabled>Undo</button>
+              <button type="button" class="btn btn-sm" id="btnMarkupClear" disabled>Clear</button>
+            </div>
+          </div>
+          <div class="vp-stage" id="vpStage">
+            <div class="empty-state">
+              <div class="empty-state-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="empty-state-title">No viewport captured yet</div>
+              <div class="empty-state-sub">Grab the active Vectorworks view to mark up arrows, callouts, and RFIs.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RFI Capture & Export Card (Side-by-Side) -->
+        <div class="card" id="rfiCard" style="margin-bottom:0;">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">RFI Capture &amp; Export</h2>
+              <div class="card-sub">Draw markups on the left, write your note here, and save</div>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-12">
+            <div class="field">
+              <label class="lbl" for="rfiId">RFI ID</label>
+              <input type="text" id="rfiId" value="RFI-001" placeholder="RFI-001" class="mono">
+            </div>
+            <div class="field">
+              <label class="lbl" for="rfiOutDir">Output Folder</label>
+              <input type="text" id="rfiOutDir" value="~/Desktop/VW_RFIs">
+            </div>
+          </div>
+
+          <div class="field mb-12">
+            <label class="lbl" for="rfiTitle">Title / Subject (optional)</label>
+            <input type="text" id="rfiTitle" placeholder="e.g. Ceiling clearance">
+          </div>
+
+          <div class="field mb-12">
+            <label class="lbl" for="rfiNote">RFI Note / Comment</label>
+            <textarea id="rfiNote" rows="4" style="font-family:var(--sans);font-size:12.5px;" placeholder="Describe the coordination issue, clearance question, or detail clarification…"></textarea>
+          </div>
+
+          <div class="field mb-12" style="gap:8px;">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="rfiStampPng" checked><span class="switch-track"></span></span>
+              <span>Stamp note &amp; metadata strip on PNG</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="rfiSaveMd" checked><span class="switch-track"></span></span>
+              <span>Also save companion Markdown (.md)</span>
+            </label>
+          </div>
+
+          <div class="row mb-12">
+            <button class="btn btn-primary" id="btnRfiCaptureAndSave" style="flex:1;">Capture &amp; Save RFI</button>
+            <button class="btn" id="btnRfiSaveCurrent">Save Current</button>
+          </div>
+
+          <div id="rfiResultHost"></div>
+          <div id="rfiHistoryHost"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">Standard View</h2></div>
+          <div class="seg seg-wrap" id="viewSeg">
+            <button data-view="top_plan">Top/Plan</button>
+            <button data-view="top">Top</button>
+            <button data-view="front">Front</button>
+            <button data-view="back">Back</button>
+            <button data-view="left">Left</button>
+            <button data-view="right">Right</button>
+            <button data-view="right_iso">Right Iso</button>
+            <button data-view="left_iso">Left Iso</button>
+            <button data-view="bottom">Bottom</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">Render Mode</h2></div>
+          <div class="seg seg-wrap" id="renderSeg">
+            <button data-render="wireframe">Wireframe</button>
+            <button data-render="shaded">Shaded</button>
+            <button data-render="hidden_line">Hidden Line</button>
+            <button data-render="dashed_hidden_line">Dashed HL</button>
+            <button data-render="final_quality">Final Quality</button>
+            <button data-render="sketch">Sketch</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 2A. PROJECT PLANNING (EXCEL TASK TRACKER) ========== -->
+    <section class="section-view" id="sec-planning">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Project Planning</h1>
+          <p class="page-sub">Link or upload your project task tracker (.xlsx) to see what is handed over, when each item is due, and what is already drawn</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnPlanReload">Reload</button>
+          <button class="btn btn-primary" id="btnPlanWrite" disabled>Write to tracker</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Tracker for this drawing</h2>
+            <div class="card-sub" id="planLinkInfo">Sync with Vectorworks to see which tracker belongs to this file</div>
+          </div>
+          <div class="row">
+            <input type="file" id="planUploadInput" accept=".xlsx" class="hidden">
+            <button class="btn btn-sm" id="btnPlanUpload">Upload .xlsx</button>
+            <button class="btn btn-sm" id="btnPlanUnlink">Unlink</button>
+            <button class="btn btn-primary btn-sm" id="btnPlanLink">Link to this drawing</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field mb-12">
+            <label class="lbl" for="planTracker">Task Tracker (.xlsx path — stays master on disk)</label>
+            <div class="row">
+              <input type="text" id="planTracker" placeholder="Click Choose… or Upload .xlsx" style="flex:1">
+              <button class="btn btn-sm" id="btnPlanChoose">Choose…</button>
+            </div>
+          </div>
+          <div class="field mb-12">
+            <label class="lbl" for="planGroups">Groups in this drawing (letters or names, empty = all)</label>
+            <input type="text" id="planGroups" placeholder="R, B, M">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Assets &amp; Handover Schedule</h2>
+            <div class="card-sub" id="planSummary">—</div>
+          </div>
+          <div class="seg" id="planFilterSeg">
+            <button class="active" data-filter="mine">Handed over</button>
+            <button data-filter="blocked">Blocked</button>
+            <button data-filter="all">All</button>
+          </div>
+        </div>
+        <div id="planBatches" class="mb-12"></div>
+        <div id="planTableHost"><div class="muted">No planning loaded yet — choose or upload your tracker Excel file above.</div></div>
+        <div id="planWarnHost" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- ========== 2B. DRAWING & AUTO-DIMENSIONING ========== -->
+    <section class="section-view" id="sec-drawing">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Drawing &amp; Auto-Dimension</h1>
+          <p class="page-sub">Automatically dimension all sheet viewports or selected design layers with exact scale, studio dim style, and centered numbers</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnAdRefresh">Refresh Targets &amp; Styles</button>
+          <button class="btn" id="btnAdPreview">Preview Plan</button>
+          <button class="btn btn-primary" id="btnAdRun">Auto-Dimension Now</button>
+        </div>
+      </div>
+
+      <div class="card" id="aiDrawRouterCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">AI Draw · Complexity Model Router</h2>
+            <div class="card-sub">Automatically picks Tier 0 Direct Engine (0 tokens), Tier 1 Fast Model, or Tier 2 Pro Reasoning based on drawing complexity</div>
+          </div>
+          <div class="row" style="gap:6px;">
+            <span class="badge badge-neutral mono" id="aiProviderBadge">Gemini · Auto</span>
+            <button type="button" class="btn btn-sm" id="btnAiConfigToggle">Model Settings</button>
+          </div>
+        </div>
+
+        <!-- Collapsible Provider & Model Tier Settings -->
+        <div class="qa-bulk-bar hidden" id="aiConfigPanel" style="flex-direction:column;align-items:stretch;gap:10px;">
+          <div class="grid-3">
+            <div class="field">
+              <label class="lbl" for="aiProviderSel">AI Provider</label>
+              <select id="aiProviderSel">
+                <option value="gemini">Google Gemini</option>
+                <option value="anthropic">Anthropic Claude</option>
+                <option value="openai">OpenAI</option>
+                <option value="ollama">Local Ollama (On-Device)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="aiFastModelInp">Tier 1 · Fast Model</label>
+              <input type="text" id="aiFastModelInp" class="mono" placeholder="gemini-2.5-flash">
+            </div>
+            <div class="field">
+              <label class="lbl" for="aiProModelInp">Tier 2 · Pro Model</label>
+              <input type="text" id="aiProModelInp" class="mono" placeholder="gemini-2.5-pro">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label class="lbl" for="aiApiKeyInp">API Key <span id="aiKeyStatus" class="muted"></span></label>
+              <input type="password" id="aiApiKeyInp" placeholder="Leave blank to keep env var / saved key" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="lbl" for="aiThresholdInp">Pro Complexity Threshold (<span id="aiThreshVal">60</span>/100)</label>
+              <input type="range" id="aiThresholdInp" min="35" max="90" step="5" value="60">
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnAiConfigSave">Save Router Settings</button>
+            </div>
+          </div>
+          <div id="aiConfigMsg"></div>
+        </div>
+
+        <div class="field mb-12">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px;">
+            <label class="lbl" for="aiDrawPrompt" style="margin:0;">What should be drawn?</label>
+            <div class="row" style="gap:5px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm ai-ex-btn" data-ex="Auto-dimension all sheet viewports">Ex: Tier 0 Direct</button>
+              <button type="button" class="btn btn-sm ai-ex-btn" data-ex="Draw a 3200 x 900 mm reception desk rectangle and label it RECEPTION">Ex: Tier 1 Fast</button>
+              <button type="button" class="btn btn-sm ai-ex-btn" data-ex="Test-fit 16 workstations and 2 acoustic meeting rooms with 900mm wheelchair circulation clearances, custom millwork pantry, and verify visually">Ex: Tier 2 Pro</button>
+            </div>
+          </div>
+          <textarea id="aiDrawPrompt" rows="2" placeholder="Describe what to draw or automate (e.g. 'Test-fit 12 workstations with 900mm circulation on 00-FP')…"></textarea>
+        </div>
+
+        <!-- Live Complexity Meter -->
+        <div class="prog-wrap" id="aiRouteBox" style="margin-bottom:12px;">
+          <div class="prog-head">
+            <span id="aiRouteHeadline"><strong>Auto-Routing Ready</strong> — type a prompt to score complexity</span>
+            <span class="badge badge-neutral mono" id="aiRouteScoreBadge">— / 100</span>
+          </div>
+          <div class="prog-track" style="height:6px;margin-bottom:8px;"><div class="prog-fill" id="aiRouteMeterFill" style="width:0%;"></div></div>
+          <div class="row" id="aiRouteReasons" style="gap:6px;flex-wrap:wrap;font-size:11.5px;">
+            <span class="muted">Tier 0 (0–24): Direct Engine · Tier 1 (25–59): Fast Model · Tier 2 (60–100): Pro Reasoning</span>
+          </div>
+        </div>
+
+        <div class="toolbar mb-12">
+          <div class="toolbar-group">
+            <span class="lbl">Model Mode</span>
+            <div class="seg" id="aiModeSeg">
+              <button class="active" data-ai-mode="auto">Auto</button>
+              <button data-ai-mode="fast">Fast</button>
+              <button data-ai-mode="pro">Pro</button>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <label class="lbl" for="aiTargetLayerSel" style="margin:0;">Layer</label>
+            <select id="aiTargetLayerSel" style="min-width:150px;"><option value="">Active Design Layer</option></select>
+          </div>
+          <div class="toolbar-group">
+            <button type="button" class="btn btn-sm" id="btnAiPreview">Preview Plan (Dry Run)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnAiDraw">Draw in VW</button>
+          </div>
+        </div>
+
+        <div id="aiDrawResultHost"></div>
+      </div>
+
+      <div class="card" id="autoDimCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Auto-Dimensioning</h2>
+            <div class="card-sub">Picks up each viewport or design layer's scale automatically and places centered dimension text in your chosen studio standard</div>
+          </div>
+          <span class="badge badge-high">Centered Numbers · Auto Scale</span>
+        </div>
+
+        <div class="ad-layout mb-12">
+          <div>
+            <div class="grid-2 mb-12">
+              <div class="field">
+                <span class="lbl">Target Scope</span>
+                <div class="seg" id="adModeSeg">
+                  <button class="active" data-mode="viewports">All Drawings (Viewports)</button>
+                  <button data-mode="design_layer">Design Layer</button>
+                </div>
+              </div>
+              <div class="field">
+                <span class="lbl">Level of Detail</span>
+                <div class="seg" id="adDetailSeg">
+                  <button data-detail="overall">Basic</button>
+                  <button class="active" data-detail="rooms">Walls &amp; Rooms</button>
+                  <button data-detail="detailed">Detailed</button>
+                </div>
+                <div class="muted" id="adDetailHint" style="font-size:11.5px;margin-top:4px;">Outer perimeter + structural wall/bay chains + room clear dimensions.</div>
+              </div>
+            </div>
+
+            <div class="grid-3 mb-12">
+              <div class="field">
+                <label class="lbl" for="adDimStd">Dimension Style / Standard</label>
+                <select id="adDimStd">
+                  <option value="auto">Auto (Active Document Standard)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="adDimClass">Dimension Class</label>
+                <select id="adDimClass">
+                  <option value="auto">Auto (Active Dimension Class)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="lbl" for="adMinSeg">Minimum Span (mm)</label>
+                <input type="number" id="adMinSeg" value="150" min="20" max="5000" step="10" class="mono">
+              </div>
+            </div>
+
+            <div class="toolbar" style="margin-bottom:0;">
+              <div class="toolbar-group">
+                <span class="lbl">Sides</span>
+                <label class="switch-wrap" style="gap:5px;"><input type="checkbox" class="ad-side-chk" value="top" checked><span>Top</span></label>
+                <label class="switch-wrap" style="gap:5px;"><input type="checkbox" class="ad-side-chk" value="right" checked><span>Right</span></label>
+                <label class="switch-wrap" style="gap:5px;"><input type="checkbox" class="ad-side-chk" value="bottom"><span>Bottom</span></label>
+                <label class="switch-wrap" style="gap:5px;"><input type="checkbox" class="ad-side-chk" value="left"><span>Left</span></label>
+              </div>
+              <div class="toolbar-group">
+                <label class="switch-wrap" title="Add dedicated Door &amp; Window centerline chain">
+                  <span class="switch"><input type="checkbox" id="adIncludeOpenings" checked><span class="switch-track"></span></span>
+                  <span>Doors &amp; Windows chain</span>
+                </label>
+                <label class="switch-wrap" title="Slightly stagger consecutive tight short-span numbers so they never collide">
+                  <span class="switch"><input type="checkbox" id="adStaggerShort" checked><span class="switch-track"></span></span>
+                  <span>Stagger tight numbers</span>
+                </label>
+                <label class="switch-wrap danger-toggle" id="adClearWrap">
+                  <span class="switch"><input type="checkbox" id="adClearExisting"><span class="switch-track"></span></span>
+                  <span>Replace existing dims</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="ad-diagram-card">
+            <div class="lbl" style="margin-bottom:6px;">Chain Preview (Click Sides)</div>
+            <div id="adDiagramHost"></div>
+            <div class="muted" id="adDiagramSub" style="font-size:11px;margin-top:6px;">Top + Right · 2 tiers + rooms</div>
+          </div>
+        </div>
+
+        <div class="field mb-12">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <span class="lbl" id="adTargetLabel">Select Sheet Viewports (leave all checked to dimension every drawing)</span>
+            <div class="row">
+              <span class="badge badge-neutral num" id="adSelectedBadge">0 selected</span>
+              <button type="button" class="btn btn-sm" id="btnAdSelectAll">Select All</button>
+              <button type="button" class="btn btn-sm" id="btnAdSelectNone">Clear</button>
+            </div>
+          </div>
+          <div class="layer-pick-list" id="adTargetList" style="max-height:220px;">
+            <div class="muted">Click Refresh Targets &amp; Styles to load viewports, design layers, and dim standards…</div>
+          </div>
+        </div>
+
+        <div id="adResultHost"></div>
+      </div>
+
+      <div class="card" id="autoTagCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Auto-Tag FF&amp;E &amp; Interior Elements</h2>
+            <div class="card-sub">Automatically place studio Data Tags, 2D tag symbols, or vector callout badges on Design Layers or Sheet Viewports — with 2D collision avoidance</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="btnAtRefresh">Refresh Tags</button>
+            <button class="btn btn-sm" id="btnAtPreview">Preview Plan</button>
+            <button class="btn btn-primary btn-sm" id="btnAtRun">Auto-Tag Selected</button>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-12">
+          <div class="field">
+            <span class="lbl">Placement Scope</span>
+            <div class="seg" id="atModeSeg">
+              <button class="active" data-mode="design_layer">Design Layer(s)</button>
+              <button data-mode="viewports">Sheet Viewports (Annotations)</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="atAttachRecord">Auto-Attach Record Format (optional)</label>
+            <select id="atAttachRecord">
+              <option value="">None (use existing attached records only)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field mb-12">
+          <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+            <span class="lbl" id="atTargetLabel">Target Design Layer(s)</span>
+            <div class="row">
+              <span class="badge badge-neutral num" id="atLayerBadge">0 selected</span>
+              <button type="button" class="btn btn-sm" id="btnAtLayersAll">Select All</button>
+              <button type="button" class="btn btn-sm" id="btnAtLayersNone">Clear</button>
+            </div>
+          </div>
+          <div class="layer-pick-list" id="atLayerList" style="max-height:150px;">
+            <div class="muted">Click Refresh Tags to load design layers, viewports, Data Tag styles, and detected items…</div>
+          </div>
+        </div>
+
+        <div class="tbl-wrap mb-12">
+          <table class="studio-tbl">
+            <thead>
+              <tr>
+                <th style="width:150px;">Category</th>
+                <th style="width:90px;" class="num">Detected</th>
+                <th>Tag Style / Symbol</th>
+                <th>Target Tag Class</th>
+              </tr>
+            </thead>
+            <tbody id="atCategoryBody">
+              <tr><td colspan="4" class="muted">Loading categories (Furniture, Lighting, Walls, Plinths, Electrical)…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="toolbar mb-12">
+          <div class="toolbar-group">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="atSkipExisting" checked><span class="switch-track"></span></span>
+              <span>Skip already-tagged</span>
+            </label>
+            <label class="switch-wrap" title="Spiral-nudge tags apart so dense clusters never stack">
+              <span class="switch"><input type="checkbox" id="atAvoidOverlap" checked><span class="switch-track"></span></span>
+              <span>Avoid overlap</span>
+            </label>
+            <label class="switch-wrap" title="Draw thin leader line back to object when a badge is nudged">
+              <span class="switch"><input type="checkbox" id="atDrawLeaders" checked><span class="switch-track"></span></span>
+              <span>Leaders when nudged</span>
+            </label>
+          </div>
+          <div class="toolbar-group">
+            <label class="lbl" for="atOffsetMm" style="margin:0;">Offset (mm)</label>
+            <input type="number" id="atOffsetMm" value="0" min="-25" max="25" step="0.5" class="mono" style="width:68px;">
+            <span class="badge badge-neutral num" id="atExistingBadge">0 existing Data Tags</span>
+          </div>
+        </div>
+
+        <div id="atResultHost"></div>
+      </div>
+
+      <div class="card" id="cardMillworkSection">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Architectural Millwork &amp; Joinery Sections</h2>
+            <div class="card-sub">Constructible Plan Section, Vertical Section &amp; Front Elevation — discrete butt-jointed panels, 2–3 mm reveals, plinth X-framing, worktop overhang &amp; D/DOCK <code>06 DETAILS-*</code> cut hierarchy (never perimeter offsets)</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="btnMwFrom3d" title="Inspect &amp; section the currently selected 3D millwork object in Vectorworks">Section Selected 3D</button>
+            <button class="btn btn-sm" id="btnMwDryRun">Preview Panels</button>
+            <button class="btn btn-primary btn-sm" id="btnMwDraw">Draw Millwork Section</button>
+          </div>
+        </div>
+        <div class="grid-3 mb-12" style="gap:10px;">
+          <div class="field">
+            <label class="lbl" for="mwTypology">Typology</label>
+            <select id="mwTypology">
+              <option value="shelving_credenza">Office Shelving + Credenza</option>
+              <option value="base_cabinet">Base Cabinet / Kitchen Run</option>
+              <option value="tall_cabinet">Tall Wardrobe / Storage</option>
+              <option value="banquette">Banquette Seating</option>
+              <option value="reception_desk">Reception / Bar Counter</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="mwViews">Views</label>
+            <select id="mwViews">
+              <option value="full_package">Full Package (Plan + Elev + Section)</option>
+              <option value="plan_section">Plan Section Only</option>
+              <option value="vertical_section">Vertical Section A-A Only</option>
+              <option value="front_elevation">Front Elevation Only</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="mwOverlay">Door Construction</label>
+            <select id="mwOverlay">
+              <option value="overlay">Overlay (Frameless, 3 mm reveal)</option>
+              <option value="inset">Flush Inset (3 mm reveal)</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar mb-12" style="flex-wrap:wrap;gap:10px;">
+          <div class="toolbar-group">
+            <label class="lbl" for="mwWidth" style="margin:0;">W (mm)</label>
+            <input type="number" id="mwWidth" value="2400" min="300" max="12000" step="50" class="mono" style="width:78px;">
+            <label class="lbl" for="mwDepth" style="margin:0;">D (mm)</label>
+            <input type="number" id="mwDepth" value="550" min="200" max="2000" step="10" class="mono" style="width:72px;">
+            <label class="lbl" for="mwHeight" style="margin:0;">H (mm)</label>
+            <input type="number" id="mwHeight" value="2700" min="300" max="4500" step="50" class="mono" style="width:78px;">
+          </div>
+          <div class="toolbar-group">
+            <label class="lbl" for="mwBoard" style="margin:0;">Board</label>
+            <input type="number" id="mwBoard" value="18" min="8" max="50" step="1" class="mono" style="width:56px;">
+            <label class="lbl" for="mwPlinth" style="margin:0;">Plinth</label>
+            <input type="number" id="mwPlinth" value="100" min="0" max="200" step="10" class="mono" style="width:60px;">
+            <label class="lbl" for="mwReveal" style="margin:0;">Reveal</label>
+            <input type="number" id="mwReveal" value="3" min="1" max="8" step="0.5" class="mono" style="width:54px;">
+          </div>
+          <div class="toolbar-group">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="mwDims" checked><span class="switch-track"></span></span>
+              <span>Dimensions</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="mwCallouts" checked><span class="switch-track"></span></span>
+              <span>Callouts</span>
+            </label>
+          </div>
+        </div>
+        <div id="mwResultHost"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">FF&amp;E Schedule &amp; Excel Export</h2>
+            <div class="card-sub">Collect all Furniture, Fixtures &amp; Equipment (symbols, PIOs, millwork, sanitary, lighting &amp; drafted 2D furniture), map to Rooms, and export a formatted Excel workbook</div>
+          </div>
+          <div class="row">
+            <select id="drwFfeTemplate" style="width:185px;" title="Choose FF&amp;E Excel template">
+              <option value="studio_full">Studio 3-Sheet (Full)</option>
+              <option value="client_presentation">Client Presentation</option>
+              <option value="procurement_qs">Procurement &amp; QS</option>
+            </select>
+            <button class="btn" id="btnDrwOpenFfe">Open FF&amp;E Explorer</button>
+            <button class="btn btn-primary" id="btnDrwQuickFfeXlsx">Export FF&amp;E Excel (.xlsx)</button>
+          </div>
+        </div>
+        <div id="drwFfeQuickResult"></div>
+      </div>
+    </section>
+
+    <!-- ========== 3. PUBLISH SHEETS ========== -->
+    <section class="section-view" id="sec-publish">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Publish Sheets</h1>
+          <p class="page-sub">Batch-export multiple sheet layers to PDF with automatic viewport updates</p>
+        </div>
+        <div class="row">
+          <span class="badge badge-neutral num" id="pubCountBadge">0 selected</span>
+          <button class="btn" id="btnPublishDwgs">Batch DWG</button>
+          <button class="btn btn-primary" id="btnPublishSheets">Publish Selected PDF</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Sheet Layers</h2>
+              <div class="card-sub">Select one or more sheet layers to export</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-sm" id="btnPubSelectAll">Select All</button>
+              <button class="btn btn-sm" id="btnPubSelectNone">Clear</button>
+            </div>
+          </div>
+          <div class="row mb-12">
+            <input type="text" id="pubSearch" placeholder="Filter sheets by code or title…" style="flex:1;min-width:150px;">
+            <select id="pubSetSel" style="width:150px;"><option value="">Saved sets…</option></select>
+            <button class="btn btn-sm" id="btnPubSetSave" title="Save current sheet selection as a reusable set">Save Set</button>
+            <button class="btn btn-sm" id="btnPubSetDel" title="Delete selected publish set" disabled>Del</button>
+          </div>
+          <div class="sheet-list" id="pubSheetList">
+            <div class="muted">Sync with Vectorworks to load sheet layers…</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">Export Options</h2></div>
+          <div class="field mb-12">
+            <label class="lbl" for="pubOutDir">Output Folder</label>
+            <input type="text" id="pubOutDir" value="~/Desktop/VW_Exports">
+          </div>
+          <div class="field mb-12">
+            <label class="lbl">Filename Format</label>
+            <div class="seg" id="pubPrefixSeg">
+              <button class="active" data-prefix="0">Sheet name only</button>
+              <button data-prefix="1">DocName + Sheet</button>
+            </div>
+          </div>
+          <div class="mb-12">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="pubUpdateVps" checked><span class="switch-track"></span></span>
+              <span>Update sheet viewports before exporting</span>
+            </label>
+          </div>
+          <div id="pubResultHost" class="mt-12"></div>
+        </div>
+      </div>
+
+      <!-- DIALOG-FREE CAD / BIM / 3D EXPORT CARD -->
+      <div class="card" id="cadExportCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">CAD, BIM &amp; 3D Export</h2>
+            <div class="card-sub">Dialog-free DWG/DXF, IFC, and 3D model exports written directly to your Output Folder above</div>
+          </div>
+          <div class="seg seg-wrap" id="cadFmtSeg">
+            <button class="active" data-fmt="dwg">DWG</button>
+            <button data-fmt="dxf">DXF</button>
+            <button data-fmt="ifc">IFC</button>
+            <button data-fmt="step">STEP</button>
+            <button data-fmt="stl">STL</button>
+            <button data-fmt="sat">SAT</button>
+            <button data-fmt="iges">IGES</button>
+          </div>
+        </div>
+
+        <div class="grid-3 mb-12">
+          <div class="field">
+            <label class="lbl" for="cadFilename">Filename (optional, no extension)</label>
+            <input type="text" id="cadFilename" placeholder="Auto from drawing name">
+          </div>
+          <div class="field" id="cadDwgVerWrap">
+            <label class="lbl" for="cadDwgVersion">DWG / DXF Version</label>
+            <select id="cadDwgVersion">
+              <option value="2018">AutoCAD 2018</option>
+              <option value="2013">AutoCAD 2013</option>
+              <option value="2010">AutoCAD 2010</option>
+              <option value="2007">AutoCAD 2007</option>
+              <option value="2004">AutoCAD 2004</option>
+              <option value="2000">AutoCAD 2000</option>
+              <option value="R14">R14</option>
+              <option value="R12">R12</option>
+            </select>
+          </div>
+          <div class="field" id="cadDwgLayerWrap">
+            <label class="lbl" for="cadDwgLayer">Scope</label>
+            <select id="cadDwgLayer">
+              <option value="">All visible design layers</option>
+            </select>
+          </div>
+          <div class="field hidden" id="cadStlScopeWrap">
+            <label class="lbl" for="cadStlScope">STL Scope</label>
+            <select id="cadStlScope">
+              <option value="all">All layers</option>
+              <option value="layer">Active layer</option>
+              <option value="selected">Selected objects</option>
+            </select>
+          </div>
+          <div class="field hidden" id="cadStlQualWrap">
+            <label class="lbl" for="cadStlQuality">STL Mesh Quality (0–100)</label>
+            <input type="number" id="cadStlQuality" value="50" min="0" max="100">
+          </div>
+        </div>
+
+        <div class="row mb-12">
+          <label class="switch-wrap" id="cadSelOnlyWrap">
+            <span class="switch"><input type="checkbox" id="cadSelectedOnly"><span class="switch-track"></span></span>
+            <span>Selected objects only</span>
+          </label>
+          <span class="muted hidden" id="cadIfcNote" style="font-size:12px;">Uses the drawing's saved IFC Project settings (run File &gt; Export &gt; Export IFC Project once if never exported before).</span>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnExportCad">Export DWG</button>
+        </div>
+        <div id="cadResultHost"></div>
+      </div>
+    </section>
+
+    <!-- ========== 4. CLEAN DRAWING (D/DOCK) ========== -->
+    <section class="section-view" id="sec-clean">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Clean Drawing (D/DOCK)</h1>
+          <p class="page-sub">Scan non-standard classes, review suggested NL-SfB mappings, preview safely, then apply</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" id="btnCleanScan">Scan Non-D/DOCK Classes</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="row" id="cleanSummaryPills">
+            <span class="badge badge-neutral">Run scan to inspect drawing classes</span>
+          </div>
+          <div class="row">
+            <input type="text" id="cleanFilter" placeholder="Filter classes…" style="width:170px;">
+            <button class="btn btn-sm" id="btnCleanAutoHigh">Auto-Map High</button>
+            <button class="btn btn-sm" id="btnCleanReset">Reset Suggestions</button>
+            <button class="btn btn-sm" id="btnCleanSkipAll">Skip All</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap mb-12">
+          <table class="studio-tbl">
+            <thead>
+              <tr>
+                <th>Non-Standard Class</th>
+                <th>Objects (Layer / SymDef)</th>
+                <th>Confidence</th>
+                <th>Reason</th>
+                <th>Target D/DOCK Class</th>
+              </tr>
+            </thead>
+            <tbody id="cleanTableBody">
+              <tr><td colspan="5" class="muted">Click <strong>Scan Non-D/DOCK Classes</strong> to analyze the active drawing.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row">
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox" id="cleanEnsureStd" checked><span class="switch-track"></span></span>
+            <span>Create missing D/DOCK classes</span>
+          </label>
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox" id="cleanEnforceByClass"><span class="switch-track"></span></span>
+            <span>Enforce By-Class attributes on targets</span>
+          </label>
+          <div class="spacer"></div>
+          <button class="btn" id="btnCleanPreview">Preview Dry-Run</button>
+          <button class="btn btn-accent" id="btnCleanApply">Apply Cleanup</button>
+        </div>
+        <div id="cleanResultHost" class="mt-12"></div>
+      </div>
+
+      <!-- FIND & REPLACE TEXT CARD -->
+      <div class="card" id="findReplaceCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Find &amp; Replace Text</h2>
+            <div class="card-sub">Search &amp; replace text blocks across layers, groups, and symbols (reserved layer always skipped)</div>
+          </div>
+        </div>
+        <div class="grid-3 mb-12">
+          <div class="field">
+            <label class="lbl" for="txtFind">Find Text</label>
+            <input type="text" id="txtFind" placeholder="e.g. Conference Room">
+          </div>
+          <div class="field">
+            <label class="lbl" for="txtReplace">Replace With</label>
+            <input type="text" id="txtReplace" placeholder="e.g. Meeting Room">
+          </div>
+          <div class="field">
+            <label class="lbl" for="txtLayer">Layer Scope</label>
+            <select id="txtLayer"><option value="">All non-reserved layers</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox" id="txtExact"><span class="switch-track"></span></span>
+            <span>Exact full-string match only</span>
+          </label>
+          <div class="spacer"></div>
+          <button class="btn" id="btnTxtPreview">Preview Matches</button>
+          <button class="btn btn-accent" id="btnTxtApply">Apply Replace</button>
+        </div>
+        <div id="txtResultHost" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- ========== 5. SHEETS & VIEWPORTS ========== -->
+    <section class="section-view" id="sec-viewports">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Sheets &amp; Viewports</h1>
+          <p class="page-sub">Create &amp; manage sheet layers, unify Title Block data, and place or inspect sheet viewports</p>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnUpdateAllVps">Update All Viewports</button>
+        </div>
+      </div>
+
+      <div class="subtab-bar">
+        <div class="seg" id="vpSubTabSeg">
+          <button class="active" data-vptab="sheets">Sheets</button>
+          <button data-vptab="titleblocks">Title Blocks</button>
+          <button data-vptab="viewports">Viewports &amp; Auto-Update</button>
+        </div>
+      </div>
+
+      <div class="vp-subpane" data-vp-pane="sheets">
+      <!-- CREATE SHEETS CARD -->
+      <div class="card" id="createSheetsCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Create Sheets</h2>
+            <div class="card-sub">Set up sheet layers (code, title, page size &amp; print area, DPI) from Excel/CSV or manual entry</div>
+          </div>
+          <div class="seg" id="csModeSeg">
+            <button class="active" data-mode="manual">Manual Input</button>
+            <button data-mode="import">Import Excel / CSV</button>
+          </div>
+        </div>
+
+        <!-- Upload / Template Pane (shown in Import mode) -->
+        <div id="csImportPane" class="hidden mb-12">
+          <div class="dropzone mb-12" id="csDropzone" tabindex="0" role="button" aria-label="Upload drawing list">
+            <input type="file" id="csFileInput" accept=".xlsx,.xlsm,.csv,.tsv,.txt" class="hidden">
+            <div class="dropzone-title">Drop your Drawing List here or click to browse (.xlsx / .csv)</div>
+            <div class="dropzone-sub">Auto-detects English &amp; Dutch headers (Drawing No / Tekeningnummer, Title / Omschrijving, Size / Formaat, Scale / Schaal, Orientation, DPI)</div>
+          </div>
+          <div class="row mb-12">
+            <button class="btn btn-sm" id="btnCsTplXlsx">Download Template (.xlsx)</button>
+            <button class="btn btn-sm" id="btnCsTplCsv">Download Template (.csv)</button>
+            <div class="spacer"></div>
+            <div class="row" id="csDetectedBar"></div>
+          </div>
+          <div id="csParseAlert"></div>
+        </div>
+
+        <!-- Editable Sheet Queue Table (shared for Manual Entry & Import Preview) -->
+        <div class="row mb-12">
+          <span class="badge badge-neutral num" id="csCountBadge">1 sheet ready</span>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" id="btnCsAddRow">+ Add Row</button>
+          <button class="btn btn-sm" id="btnCsClear">Clear</button>
+        </div>
+
+        <div class="tbl-wrap mb-12">
+          <table class="studio-tbl sheet-tbl">
+            <thead>
+              <tr>
+                <th style="width:32px;"><input type="checkbox" id="csCheckAll" checked title="Select / deselect all rows"></th>
+                <th style="min-width:115px;">Drawing Code</th>
+                <th style="min-width:180px;">Drawing Name</th>
+                <th style="min-width:145px;">Page Size</th>
+                <th style="width:118px;">Orientation</th>
+                <th style="width:92px;">Scale (1:N)</th>
+                <th style="width:82px;">DPI</th>
+                <th style="width:38px;"></th>
+              </tr>
+            </thead>
+            <tbody id="csTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Sheet Creation Options -->
+        <div class="row mb-12">
+          <div class="field-inline">
+            <label class="lbl" for="csTitleBlock">Title Block</label>
+            <select id="csTitleBlock" style="max-width:210px;">
+              <option value="">None</option>
+            </select>
+          </div>
+          <div class="field-inline">
+            <span class="lbl">Existing Sheets</span>
+            <div class="seg" id="csExistsSeg">
+              <button class="active" data-exists="skip">Skip existing</button>
+              <button data-exists="update">Update existing</button>
+            </div>
+          </div>
+          <label class="switch-wrap">
+            <span class="switch"><input type="checkbox" id="csCreateVp"><span class="switch-track"></span></span>
+            <span>Also create starter viewport at row scale</span>
+          </label>
+          <div class="spacer"></div>
+          <button class="btn btn-primary" id="btnCreateSheets">Create Sheets</button>
+        </div>
+
+        <!-- Optional Starter Viewport Settings (hidden while toggle is off) -->
+        <div id="csVpOpts" class="banner hidden">
+          <div class="grid-3 mb-12">
+            <div class="field">
+              <label class="lbl" for="csVpView">Starter VP View</label>
+              <select id="csVpView">
+                <option value="top_plan">Top/Plan</option>
+                <option value="top">Top</option>
+                <option value="front">Front</option>
+                <option value="right_iso">Right Iso</option>
+                <option value="left_iso">Left Iso</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="csVpRender">Starter VP Render</label>
+              <select id="csVpRender">
+                <option value="wireframe">Wireframe</option>
+                <option value="shaded">Shaded</option>
+                <option value="hidden_line">Hidden Line</option>
+                <option value="final_quality">Final Quality</option>
+              </select>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <label class="switch-wrap">
+                <span class="switch"><input type="checkbox" id="csVpAutoCrop" checked><span class="switch-track"></span></span>
+                <span>Auto-Crop starter viewport</span>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <div class="row" style="justify-content:space-between;">
+              <span class="lbl">Visible Design Layers (leave empty for active layers)</span>
+              <div class="row">
+                <button class="btn btn-sm" type="button" id="btnCsVpLayersAll">All</button>
+                <button class="btn btn-sm" type="button" id="btnCsVpLayersNone">Clear</button>
+              </div>
+            </div>
+            <div class="layer-pick-list" id="csVpLayers">
+              <div class="muted">Sync with Vectorworks to load design layers…</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="csResultHost" class="mt-12"></div>
+      </div>
+
+      <!-- EXISTING SHEETS MANAGER & DRAWING REGISTER EXPORT -->
+      <div class="card" id="existingSheetsCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Existing Sheets</h2>
+            <div class="card-sub">Inspect and edit sheet titles, page sizes &amp; DPI, jump to a sheet in Vectorworks, or export the Drawing Register</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="btnEsExportXlsx">Export Register (.xlsx)</button>
+            <button class="btn btn-sm" id="btnEsExportCsv">Export Register (.csv)</button>
+          </div>
+        </div>
+
+        <div class="row mb-12">
+          <span class="badge badge-neutral num" id="esCountBadge">0 sheets</span>
+          <input type="text" id="esFilter" placeholder="Filter by code or title…" style="width:210px;">
+          <div class="spacer"></div>
+          <button class="btn btn-sm" id="btnEsAddTbb" disabled>Add Missing TBB</button>
+          <button class="btn btn-sm" id="btnEsFixDpi" disabled>Fix Low DPI → 300</button>
+          <button class="btn btn-sm btn-primary" id="btnEsSave" disabled>Save Changes</button>
+        </div>
+
+        <div class="tbl-wrap" style="max-height:360px;overflow-y:auto;">
+          <table class="studio-tbl sheet-tbl">
+            <thead>
+              <tr>
+                <th style="min-width:95px;">Code</th>
+                <th style="min-width:190px;">Drawing Name</th>
+                <th style="min-width:130px;">Page Size</th>
+                <th style="width:112px;">Orientation</th>
+                <th style="width:82px;">DPI</th>
+                <th style="min-width:120px;">Info</th>
+                <th style="width:76px;"></th>
+              </tr>
+            </thead>
+            <tbody id="esTableBody">
+              <tr><td colspan="7" class="muted">Sync with Vectorworks to load sheet layers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="esResultHost" class="mt-12"></div>
+      </div>
+      </div>
+
+      <div class="vp-subpane hidden" data-vp-pane="titleblocks">
+      <!-- BATCH TITLE BLOCK DATA EDITOR -->
+      <div class="card" id="tbbDataCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Batch Title Block Data</h2>
+            <div class="card-sub" id="tbbDataSub">Load &amp; batch-update Project Data and Sheet Data across all Title Block Borders in one undo step</div>
+          </div>
+          <div class="row">
+            <button class="btn btn-sm" id="btnTbbLoad">Load from Drawing</button>
+            <button class="btn btn-sm btn-primary" id="btnTbbApply">Apply to All Title Blocks</button>
+          </div>
+        </div>
+        <div class="grid-3 mb-12">
+          <div class="field"><label class="lbl" for="tbbProjName">Project Name</label><input type="text" id="tbbProjName" placeholder="Leave blank to keep"></div>
+          <div class="field"><label class="lbl" for="tbbProjNum">Project Number</label><input type="text" id="tbbProjNum" placeholder="Leave blank to keep"></div>
+          <div class="field"><label class="lbl" for="tbbProjAddr">Project Address</label><input type="text" id="tbbProjAddr" placeholder="Leave blank to keep"></div>
+          <div class="field"><label class="lbl" for="tbbProjDate">Project Date</label><input type="text" id="tbbProjDate" placeholder="e.g. 2026-12-06"></div>
+          <div class="field"><label class="lbl" for="tbbStatus">Sheet Status</label><input type="text" id="tbbStatus" placeholder="e.g. SO / VO / DO / FD"></div>
+          <div class="field"><label class="lbl" for="tbbDate">Sheet Date</label><input type="text" id="tbbDate" placeholder="e.g. 06/12/2026"></div>
+          <div class="field"><label class="lbl" for="tbbDrawnBy">Drawn By</label><input type="text" id="tbbDrawnBy" placeholder="Initials / Name"></div>
+          <div class="field"><label class="lbl" for="tbbCheckedBy">Checked By</label><input type="text" id="tbbCheckedBy" placeholder="Initials / Name"></div>
+          <div class="field"><label class="lbl" for="tbbCheckDate">Check Date</label><input type="text" id="tbbCheckDate" placeholder="e.g. 06/12/2026"></div>
+        </div>
+        <div id="tbbResultHost"></div>
+      </div>
+      </div>
+
+      <div class="vp-subpane hidden" data-vp-pane="viewports">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Create Sheet Viewport</h2>
+              <div class="card-sub">Places a cropped viewport onto a sheet layer</div>
+            </div>
+          </div>
+          <div class="grid-2 mb-12">
+            <div class="field">
+              <label class="lbl" for="cvSheet">Sheet Layer</label>
+              <select id="cvSheet"></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="cvScale">Scale (1:N)</label>
+              <input type="number" id="cvScale" value="50" min="1">
+            </div>
+            <div class="field">
+              <label class="lbl" for="cvView">View</label>
+              <select id="cvView">
+                <option value="top_plan">Top/Plan</option>
+                <option value="top">Top</option>
+                <option value="front">Front</option>
+                <option value="right_iso">Right Iso</option>
+                <option value="left_iso">Left Iso</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="cvRender">Render Mode</label>
+              <select id="cvRender">
+                <option value="wireframe">Wireframe</option>
+                <option value="shaded">Shaded</option>
+                <option value="hidden_line">Hidden Line</option>
+                <option value="final_quality">Final Quality</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="cvDrawNo">Drawing Number</label>
+              <input type="text" id="cvDrawNo" placeholder="1">
+            </div>
+            <div class="field">
+              <label class="lbl" for="cvDrawTitle">Drawing Title</label>
+              <input type="text" id="cvDrawTitle" placeholder="Floor Plan">
+            </div>
+          </div>
+          <div class="field mb-12">
+            <div class="row" style="justify-content:space-between;">
+              <span class="lbl">Visible Design Layers (optional)</span>
+              <div class="row">
+                <button class="btn btn-sm" type="button" id="btnCvLayersAll">All</button>
+                <button class="btn btn-sm" type="button" id="btnCvLayersNone">Clear</button>
+              </div>
+            </div>
+            <div class="layer-pick-list" id="cvDesignLayers">
+              <div class="muted">Sync with Vectorworks to load design layers…</div>
+            </div>
+          </div>
+          <div class="row mb-12">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="cvAutoCrop" checked><span class="switch-track"></span></span>
+              <span>Auto-Crop</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="cvUpdateNow" checked><span class="switch-track"></span></span>
+              <span>Update Immediately</span>
+            </label>
+          </div>
+          <button class="btn btn-primary" id="btnCreateViewport">Create Viewport</button>
+          <div id="cvResultHost" class="mt-12"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Opt-In Auto-Update</h2>
+              <div class="card-sub">Periodically updates out-of-date sheet viewports while idle</div>
+            </div>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="auEnabled"><span class="switch-track"></span></span>
+              <span id="auEnabledLabel">Disabled</span>
+            </label>
+          </div>
+
+          <div class="field mb-12">
+            <div class="row" style="justify-content:space-between;">
+              <label class="lbl" for="auInterval">Update Interval</label>
+              <span class="badge badge-accent num" id="auIntervalVal">60s</span>
+            </div>
+            <input type="range" class="coral-slider" id="auInterval" min="15" max="300" step="5" value="60">
+            <div class="row muted" style="justify-content:space-between; font-size:11px;">
+              <span>15s</span><span>120s</span><span>300s</span>
+            </div>
+          </div>
+
+          <div class="grid-2 mb-12">
+            <div class="field">
+              <label class="lbl" for="auSheet">Scope</label>
+              <select id="auSheet"><option value="">All Sheet Layers</option></select>
+            </div>
+            <div class="field">
+              <label class="lbl" for="auMaxTick">Max Viewports / Tick</label>
+              <input type="number" id="auMaxTick" value="4" min="1" max="50">
+            </div>
+          </div>
+
+          <div class="mb-12">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="auOnlyOod" checked><span class="switch-track"></span></span>
+              <span>Only out-of-date viewports</span>
+            </label>
+          </div>
+
+          <div class="row mb-12">
+            <button class="btn btn-primary" id="btnAuSave">Save Auto-Update</button>
+            <button class="btn" id="btnAuRunNow">Tick Now</button>
+          </div>
+          <div id="auStatsBox" class="banner">Auto-update idle.</div>
+        </div>
+      </div>
+
+      <!-- LIVE SHEET VIEWPORTS INSPECTOR -->
+      <div class="card" id="sheetViewportsCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Sheet Viewports</h2>
+            <div class="card-sub">Inspect viewports on a sheet layer, spot out-of-date renders, and update or zoom to any viewport</div>
+          </div>
+          <div class="row">
+            <select id="vlSheet" style="max-width:260px;"></select>
+            <span class="badge badge-neutral num" id="vlOodBadge">0 viewports</span>
+            <button class="btn btn-sm" id="btnVlRefresh">Refresh</button>
+            <button class="btn btn-sm btn-primary" id="btnVlUpdateSheet">Update Sheet VPs</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="studio-tbl">
+            <thead>
+              <tr>
+                <th>Viewport</th>
+                <th>Scale</th>
+                <th>View / Render</th>
+                <th>Status</th>
+                <th style="width:155px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="vlTableBody">
+              <tr><td colspan="5" class="muted">Select a sheet layer to inspect its viewports.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ========== 6. SCHEDULES, QUANTITIES & VW REPORTS ========== -->
+    <section class="section-view" id="sec-schedules">
+      <div class="page-header sch-page-header">
+        <div>
+          <h1 class="page-title">Schedules</h1>
+          <p class="page-sub">Schedules, Quantities &amp; Pricing, and Vectorworks Reports — edits auto-save per project</p>
+        </div>
+        <!-- Fixed-position action bar: never shifts horizontally across tabs -->
+        <div class="sch-fixed-actions" id="schFixedActions">
+          <span class="sch-save-status" id="schSaveStatus"></span>
+          <button type="button" class="btn btn-sm" id="btnSchSaveDraft" title="Save all schedule edits, manual rows &amp; pricing to local project draft">Save</button>
+          <button type="button" class="btn btn-sm" id="btnSchExportXlsx">Export .xlsx</button>
+          <button type="button" class="btn btn-sm" id="btnSchExportCsv">Export .csv</button>
+          <button type="button" class="btn btn-sm" id="btnSchExportJson">Export .json</button>
+          <button type="button" class="btn btn-primary" id="btnSchLoad">Load from VW</button>
+        </div>
+      </div>
+
+      <!-- TIER 1: Main Headings ONLY (Schedules | Quantities | VW Reports) -->
+      <div class="toolbar sch-main-toolbar">
+        <div class="toolbar-group">
+          <div class="seg" id="schMainSeg" role="tablist" aria-label="Schedules Sections">
+            <button type="button" class="active" data-main="schedules" role="tab">Schedules</button>
+            <button type="button" data-main="quantities" data-kind="boq" role="tab">Quantities</button>
+            <button type="button" data-main="reports" data-kind="worksheets" role="tab">VW Reports</button>
+          </div>
+        </div>
+        <div class="toolbar-group">
+          <button type="button" class="btn btn-sm hidden" id="btnSchDiscardEdits" title="Discard staged Vectorworks edits">Discard</button>
+          <button type="button" class="btn btn-sm hidden" id="btnSchSyncVw" title="Preview and push staged schedule edits back to Vectorworks (1 atomic Undo)">Push to VW (0)</button>
+          <input type="text" id="schSearch" placeholder="Filter rows…" style="width:200px;">
+        </div>
+      </div>
+
+      <!-- TIER 2: Sub-tabs & Contextual Controls (cleanly grouped per main heading) -->
+      <div class="toolbar sch-sub-toolbar" id="schSubToolbar">
+        <div class="toolbar-group" id="schSubTabsWrap">
+          <div class="seg seg-wrap" id="schKindSeg">
+            <button type="button" class="active" data-kind="spaces">Rooms &amp; Spaces</button>
+            <button type="button" data-kind="finishes">Room Finishes</button>
+            <button type="button" data-kind="openings">Doors &amp; Windows</button>
+            <button type="button" data-kind="ffe">FF&amp;E</button>
+            <button type="button" data-kind="joinery">Millwork</button>
+          </div>
+        </div>
+        <div class="toolbar-group sch-ctx-controls">
+          <div class="field-inline" id="schDesignLayerBar" title="Room schedules read strictly from Design Layers (Model)">
+            <label class="lbl" for="schDesignLayerSel">Model Layer</label>
+            <select id="schDesignLayerSel" style="min-width:165px;">
+              <option value="">All Design Layers (Model)</option>
+            </select>
+          </div>
+          <div class="field-inline hidden" id="schFfeBar">
+            <label class="lbl" for="ffeSheetSel">Sheet</label>
+            <select id="ffeSheetSel" style="min-width:165px;" title="Pick FF&amp;E items &amp; tags from a Sheet Layer">
+              <option value="__all_sheets__">All Sheet Layers</option>
+              <option value="">Design Layers (Model)</option>
+            </select>
+            <label class="switch-wrap" style="gap:5px;"><input type="checkbox" id="ffeInclude2d" checked><span>2D</span></label>
+            <label class="switch-wrap" style="gap:5px;"><input type="checkbox" id="ffeIncludeExisting"><span>Existing</span></label>
+            <select id="schFfeTemplate" style="width:146px;" title="Excel workbook template">
+              <option value="studio_full">Studio Full (3-Sheet)</option>
+              <option value="client_presentation">Client Presentation</option>
+              <option value="procurement_qs">Procurement &amp; QS</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btnFfeSnapAll" title="Capture live Vectorworks thumbnails for all FF&amp;E items">Snap All</button>
+            <button type="button" class="btn btn-sm hidden" id="btnFfeMakeWs" title="Write this FF&amp;E schedule into Vectorworks as a native VW Report">Save to VW Report</button>
+            <input type="file" id="ffeSnapFileInput" accept="image/*" class="hidden">
+          </div>
+          <div class="field-inline hidden" id="schBoqBar">
+            <label class="lbl" for="boqCurrencySel">Curr</label>
+            <select id="boqCurrencySel" style="width:68px;">
+              <option value="€" selected>€ EUR</option>
+              <option value="£">£ GBP</option>
+              <option value="$">$ USD</option>
+            </select>
+            <label class="lbl" for="boqContPct">Cont %</label>
+            <input type="number" id="boqContPct" value="10" min="0" max="50" step="0.5" style="width:58px;" title="Contingency percentage">
+            <label class="lbl" for="boqOhPct">O&amp;P %</label>
+            <input type="number" id="boqOhPct" value="0" min="0" max="50" step="0.5" style="width:58px;" title="Overhead &amp; Profit percentage">
+            <label class="lbl" for="boqVatPct">VAT %</label>
+            <input type="number" id="boqVatPct" value="21" min="0" max="30" step="0.5" style="width:58px;" title="VAT / BTW percentage">
+            <button type="button" class="btn btn-sm" id="btnBoqSaveRates" title="Save current unit rates to studio rate card">Save Rates</button>
+            <button type="button" class="btn btn-sm" id="btnBoqApplyRates" title="Apply saved studio rate card to unpriced items">Apply Rates</button>
+          </div>
+          <div class="field-inline hidden" id="schWsBar">
+            <label class="lbl" for="schWsSel">VW Report</label>
+            <select id="schWsSel" style="min-width:220px;"></select>
+            <button type="button" class="btn btn-sm" id="btnWsImportToQty" title="Import this Vectorworks Report's quantities into the Quantities pricing table">Import to Quantities</button>
+          </div>
+          <!-- Universal + Row button available across Schedules & Quantities -->
+          <button type="button" class="btn btn-sm" id="btnSchAddRow" title="Add a new manual row to the current table">+ Add Row</button>
+          <button type="button" class="hidden" id="btnFfeAddRow" aria-hidden="true"></button>
+          <button type="button" class="hidden" id="btnBoqAddRow" aria-hidden="true"></button>
+        </div>
+      </div>
+
+      <div id="schAlert"></div>
+      <div id="schVwReportsBanner"></div>
+      <div id="schDataHealthHost"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="row" id="schSummaryBar">
+            <span class="badge badge-neutral">Click Load from VW to read live data, or + Add Row to enter manually</span>
+          </div>
+        </div>
+        <div id="schExtraHost" class="mb-12"></div>
+        <div class="tbl-wrap" style="max-height:520px;overflow-y:auto;">
+          <table class="studio-tbl">
+            <thead id="schTableHead"></thead>
+            <tbody id="schTableBody">
+              <tr><td class="muted">Select a view above and click <strong>Load from VW</strong>, or click <strong>+ Add Row</strong> to enter data manually.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 6B. DATA QA & TWO-WAY RECORD SYNC ========== -->
+    <section class="section-view" id="sec-dataqa">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Data QA &amp; Two-Way Record Sync</h1>
+          <p class="page-sub">Audit Record Formats &amp; IFC Psets before creating sheets/Data Tags, and round-trip edit records via Excel/CSV with stable VW_UUID keys</p>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" id="btnQaRun">Audit Records</button>
+        </div>
+      </div>
+
+      <div class="card" id="recordQaCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Pre-Flight Record &amp; Data Tag Completeness Auditor</h2>
+            <div class="card-sub">Catch blank or unpopulated specification fields before generating Graphic Legends or Data Tags</div>
+          </div>
+          <div class="row">
+            <select id="qaRecordSel" style="min-width:220px;"><option value="">Click Audit Records to scan…</option></select>
+            <span class="badge badge-neutral num" id="qaScoreBadge">—</span>
+          </div>
+        </div>
+
+        <div id="qaSummaryHost" class="mb-12"></div>
+        <div class="qa-bulk-bar" id="qaBulkFixBar">
+          <span class="lbl" style="margin:0;">Inline Bulk Fix</span>
+          <button type="button" class="btn btn-sm" id="btnQaSelectAll">Select All</button>
+          <span class="badge badge-neutral num" id="qaSelCount">0 selected</span>
+          <select id="qaFixField" style="min-width:150px;"><option value="">Pick field…</option></select>
+          <input type="text" id="qaFixValue" placeholder="New value to write into VW…" style="flex:1;min-width:160px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnQaBulkFix">Fix Selected in VW</button>
+        </div>
+        <div id="qaBulkFixResult"></div>
+        <div class="grid-2">
+          <div>
+            <div class="lbl mb-12">Field Fill Rates</div>
+            <div class="tbl-wrap" style="max-height:320px;overflow-y:auto;">
+              <table class="studio-tbl">
+                <thead><tr><th>Field</th><th>Filled</th><th>Blank</th><th>Fill %</th></tr></thead>
+                <tbody id="qaFieldsBody"><tr><td colspan="4" class="muted">Run Audit Records to inspect fields.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <div class="lbl mb-12">Objects Missing Required Data</div>
+            <div class="tbl-wrap" style="max-height:320px;overflow-y:auto;">
+              <table class="studio-tbl">
+                <thead><tr><th>Object / Layer</th><th>Blank Fields</th><th style="width:116px;">Actions</th></tr></thead>
+                <tbody id="qaIssuesBody"><tr><td colspan="3" class="muted">No audit run yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="recordSyncCard">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Two-Way External Schedule Sync (Excel / CSV ↔ Vectorworks Records)</h2>
+            <div class="card-sub">Export any Record Format with stable <span class="mono">VW_UUID</span> IDs, edit in Excel, upload for a dry-run diff, and push validated updates back in one undo step</div>
+          </div>
+        </div>
+
+        <div class="grid-2 mb-12">
+          <div class="field">
+            <label class="lbl" for="syncRecordSel">1. Target Record Format</label>
+            <select id="syncRecordSel"><option value="">Load via Audit Records above…</option></select>
+          </div>
+          <div class="field">
+            <span class="lbl">2. Export Editable Spreadsheet (with VW_UUID)</span>
+            <div class="row">
+              <button class="btn" id="btnSyncExportXlsx">Export .xlsx</button>
+              <button class="btn" id="btnSyncExportCsv">Export .csv</button>
+              <button class="btn" id="btnSyncExportJson">Export .json</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar mb-12">
+          <div class="toolbar-group">
+            <span class="lbl">3. Upload Edited Spreadsheet</span>
+            <input type="file" id="syncUploadInput" accept=".xlsx,.xlsm,.csv" class="hidden">
+            <button class="btn" id="btnSyncUpload">Upload Edited .xlsx / .csv</button>
+            <span class="muted" id="syncFileLabel" style="font-size:12px;">No file uploaded yet</span>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn btn-primary" id="btnSyncApply" disabled>Apply Changes to Vectorworks</button>
+          </div>
+        </div>
+
+        <div id="syncDiffHost"></div>
+      </div>
+    </section>
+
+    <!-- ========== 7. AUDITS & CONSOLE ========== -->
+    <section class="section-view" id="sec-audits">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Audits &amp; Console</h1>
+          <p class="page-sub">Read-only drawing diagnostics, quick Python execution, and live activity log</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Studio Audits</h2>
+            <div class="card-sub">Inspect layers, classes, colors, text styles, and sheet viewports</div>
+          </div>
+          <div class="field-inline">
+            <label class="lbl" for="auditSheetSel">Sheet (for VP List)</label>
+            <select id="auditSheetSel"></select>
+          </div>
+        </div>
+        <div class="row mb-12">
+          <button class="btn" data-audit="layer_census">Layer Census</button>
+          <button class="btn" data-audit="class_usage">Class Usage</button>
+          <button class="btn" data-audit="class_style_audit">By-Class Audit</button>
+          <button class="btn" data-audit="color_scan">Color Scan</button>
+          <button class="btn" data-audit="text_census">Text Census</button>
+          <button class="btn" data-audit="vp_list">Sheet Viewports</button>
+          <div class="spacer"></div>
+          <button class="btn btn-sm" id="btnAuditCopy">Copy JSON</button>
+        </div>
+        <pre class="code-out" id="auditOutput">Select an audit above to inspect the active document.</pre>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Quick Python Console</h2>
+              <div class="card-sub">Runs inside Vectorworks Python 3.9 with `vs` available</div>
+            </div>
+            <div class="row">
+              <select id="pySnippetSel" style="width:170px;">
+                <option value="">Load snippet…</option>
+                <option value="doc_info">Doc &amp; active layer</option>
+                <option value="layer_counts">Object count per layer</option>
+                <option value="unused_syms">List symbol definitions</option>
+                <option value="zero_lines">Find zero-length lines</option>
+              </select>
+              <label class="switch-wrap">
+                <span class="switch"><input type="checkbox" id="pyWrapUndo" checked><span class="switch-track"></span></span>
+                <span>Wrap Undo</span>
+              </label>
+            </div>
+          </div>
+          <textarea id="pyCode" rows="5">import vs
+result = {"file": vs.GetFName(), "active_layer": vs.GetLName(vs.ActLayer())}</textarea>
+          <div class="row mt-12 mb-12">
+            <button class="btn btn-primary" id="btnRunPython">Run Python</button>
+          </div>
+          <pre class="code-out" id="pyOutput">Ready.</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Activity Log</h2>
+              <div class="card-sub">Local requests executed in this Control Panel session</div>
+            </div>
+            <button class="btn btn-sm" id="btnClearLog">Clear</button>
+          </div>
+          <pre class="code-out" id="activityLog">Session initialized.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 8. ONE-CLICK HANDOVER PIPELINE ========== -->
+    <section class="section-view" id="sec-handover">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Handover Pipeline</h1>
+          <p class="page-sub">One-click client issue runner: QA Gate → Stamp Title Blocks → Update Viewports → Publish PDF/DWG → FF&amp;E Excel + Drawing Register into one timestamped folder</p>
+        </div>
+        <div class="row">
+          <button type="button" class="btn hidden" id="btnHoCancel">Cancel Job</button>
+          <button type="button" class="btn btn-primary" id="btnHoStart">Run Handover Package</button>
+        </div>
+      </div>
+
+      <div id="hoProgressWrap" class="prog-wrap hidden">
+        <div class="prog-head">
+          <strong id="hoProgressMsg">Preparing handover…</strong>
+          <span class="badge badge-neutral num" id="hoProgressPct">0%</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="hoProgressFill"></div></div>
+        <div class="ho-steps" id="hoStepsList"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Deliverable Sheets</h2>
+              <div class="card-sub">Select sheets to stamp, update, and publish in this issue package</div>
+            </div>
+            <div class="row">
+              <span class="badge badge-neutral num" id="hoSheetBadge">0 selected</span>
+              <button type="button" class="btn btn-sm" id="btnHoSheetsAll">All</button>
+              <button type="button" class="btn btn-sm" id="btnHoSheetsNone">Clear</button>
+            </div>
+          </div>
+          <div class="layer-pick-list" id="hoSheetList" style="max-height:260px;">
+            <div class="muted">Sync with Vectorworks to load sheet layers…</div>
+          </div>
+
+          <div class="grid-2 mt-12">
+            <div class="field">
+              <label class="lbl" for="hoOutDir">Output Root Folder</label>
+              <input type="text" id="hoOutDir" value="~/Desktop/VW_Exports">
+            </div>
+            <div class="field">
+              <label class="lbl" for="hoIssueLabel">Issue Label (optional)</label>
+              <input type="text" id="hoIssueLabel" placeholder="e.g. FD_RevB or Tender">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pipeline Steps &amp; Options</h2>
+              <div class="card-sub">Toggle each stage — runs sequentially with live progress and cancellation</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:9px;" class="mb-12">
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoQaGate" checked><span class="switch-track"></span></span>
+              <span><strong>1. QA &amp; Model Health Gate</strong> (record snapshot into Issue Manifest)</span>
+            </label>
+            <label class="switch-wrap" style="padding-left:24px;">
+              <span class="switch"><input type="checkbox" id="hoStrictQa"><span class="switch-track"></span></span>
+              <span class="muted">Strict gate — halt handover if critical Model Health errors &gt; 0</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoStampTb"><span class="switch-track"></span></span>
+              <span><strong>2. Batch-Stamp Title Blocks</strong> on selected sheets</span>
+            </label>
+            <div class="grid-2" id="hoTbFieldsWrap" style="padding-left:24px;gap:8px;">
+              <input type="text" id="hoTbDate" placeholder="Issue Date (e.g. 2026-12-07)">
+              <input type="text" id="hoTbRev" placeholder="Revision (e.g. Rev B)">
+              <input type="text" id="hoTbStatus" placeholder="Status (e.g. Final Design)">
+              <input type="text" id="hoTbDrawn" placeholder="Drawn By (e.g. D/DOCK)">
+            </div>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoUpdateVps" checked><span class="switch-track"></span></span>
+              <span><strong>3. Update Out-of-Date Viewports</strong> before publishing</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoPubPdf" checked><span class="switch-track"></span></span>
+              <span><strong>4. Publish Sheets to PDF</strong> (into <code>/PDF</code> subfolder)</span>
+            </label>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoPubDwg"><span class="switch-track"></span></span>
+              <span><strong>5. Publish Sheets to DWG</strong> (into <code>/DWG</code> subfolder)</span>
+            </label>
+            <div class="row" style="gap:10px;">
+              <label class="switch-wrap" style="flex:1;">
+                <span class="switch"><input type="checkbox" id="hoExportFfe" checked><span class="switch-track"></span></span>
+                <span><strong>6. Export FF&amp;E Excel</strong></span>
+              </label>
+              <select id="hoFfeTemplate" style="width:185px;">
+                <option value="studio_full">Studio 3-Sheet (Full)</option>
+                <option value="client_presentation">Client Presentation</option>
+                <option value="procurement_qs">Procurement &amp; QS</option>
+              </select>
+            </div>
+            <label class="switch-wrap">
+              <span class="switch"><input type="checkbox" id="hoExportReg" checked><span class="switch-track"></span></span>
+              <span><strong>7. Export Drawing Register</strong> + write <code>ISSUE_MANIFEST.json</code></span>
+            </label>
+          </div>
+          <div id="hoResultHost"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div>
+</div>
+
+<!-- Studio Presets Modal -->
+<div class="cmd-backdrop hidden" id="presetModalBackdrop" role="dialog" aria-modal="true" aria-label="Studio Presets">
+  <div class="preset-modal-card">
+    <div class="card-head" style="margin-bottom:12px;">
+      <div>
+        <h2 class="card-title">Studio Presets</h2>
+        <div class="card-sub">Apply, save, or share Auto-Dim, Auto-Tag, and Handover configurations as JSON</div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm" id="btnPresetsExport">Export JSON</button>
+        <button type="button" class="btn btn-sm" id="btnPresetsImport">Import JSON</button>
+        <input type="file" id="presetsImportFile" accept=".json" class="hidden">
+        <button type="button" class="btn btn-sm" id="btnPresetsClose">Close</button>
+      </div>
+    </div>
+
+    <div class="row mb-12" style="gap:8px;">
+      <input type="text" id="presetSaveName" placeholder="Preset name (e.g. Client X — Tender)…" style="flex:1;">
+      <input type="text" id="presetSaveDesc" placeholder="Short description (optional)…" style="flex:1;">
+      <button type="button" class="btn btn-primary btn-sm" id="btnPresetSave">Save Current</button>
+    </div>
+
+    <div id="presetListHost"><div class="muted">Loading studio presets…</div></div>
+  </div>
+</div>
+
+<!-- Command Palette Modal (Cmd+K / Ctrl+K) -->
+<div class="cmd-backdrop hidden" id="cmdPaletteModal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="cmd-modal">
+    <div class="cmd-search-row">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--muted);flex-shrink:0;"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="text" id="cmdPaletteInput" placeholder="Search tabs &amp; studio actions (e.g. auto dim, ffe, pdf, health, dark)…" autocomplete="off">
+      <span class="kbd">Esc</span>
+    </div>
+    <div class="cmd-list" id="cmdPaletteList"></div>
+    <div class="cmd-foot">
+      <span>↑↓ Navigate · Enter Run</span>
+      <span>⌘K / Ctrl+K to toggle</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== D/DOCK SWISS DARK SPLIT-SCREEN LOGIN ==================== -->
+<div class="landing-gate" id="landingGate" role="dialog" aria-modal="true" aria-label="D/DOCK Studio Panel Login">
+  <div class="landing-split">
+    <!-- LEFT HALF: Pure Obsidian Canvas + Swiss Crosshairs + D/ -> D/DOCK Typewriter -->
+    <div class="landing-left">
+      <svg class="landing-crosshair-svg" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="#ffffff" stroke-opacity="0.065" stroke-width="1">
+          <line x1="400" y1="0" x2="400" y2="800"/>
+          <line x1="0" y1="400" x2="800" y2="400"/>
+          <line x1="0" y1="0" x2="800" y2="800" stroke-opacity="0.045"/>
+          <line x1="800" y1="0" x2="0" y2="800" stroke-opacity="0.045"/>
+        </g>
+      </svg>
+
+      <div class="landing-left-top">
+        <span class="landing-brand-name" aria-label="studio panel">Studio Panel</span>
+        <span class="landing-beta-pill" id="landingBetaBadge">BETA · v__VERSION__</span>
+      </div>
+
+      <div class="landing-logo-stage" id="landingHeroSvg" role="button" tabindex="0" aria-label="D/DOCK" title="Click to replay .AI animation">
+        <svg class="landing-wordmark-svg" viewBox="0 0 796 110" aria-hidden="true">
+          <!-- Static D/DOCK geometric wordmark (always visible) -->
+          <g class="wm-prefix" fill="#ffffff">
+            <path fill-rule="evenodd" d="M5,5 H36 A50,50 0 0,1 36,105 H5 Z M24,24 V86 H36 A31,31 0 0,0 36,24 Z"/>
+            <polygon points="138,5 157,5 111,105 92,105"/>
+            <path fill-rule="evenodd" d="M175,5 H206 A50,50 0 0,1 206,105 H175 Z M194,24 V86 H206 A31,31 0 0,0 206,24 Z"/>
+            <path fill-rule="evenodd" d="M330,3 A52,52 0 1,0 330,107 A52,52 0 1,0 330,3 Z M330,22 A33,33 0 1,1 330,88 A33,33 0 1,1 330,22 Z"/>
+            <path d="M487.6,26.6 A42.5,42.5 0 1,0 487.6,83.4" fill="none" stroke="#ffffff" stroke-width="19" stroke-linecap="butt"/>
+            <rect x="516" y="5" width="19" height="100"/>
+            <polygon points="572,5 595,5 546,66 535,55"/>
+            <polygon points="552,48 598,105 574,105 537,59"/>
+          </g>
+          <!-- Typed suffix: . A I (revealed cleanly next to static D/DOCK) -->
+          <g class="wm-char" data-wm-idx="0" fill="#ffffff">
+            <rect x="612" y="86" width="19" height="19"/>
+          </g>
+          <g class="wm-char" data-wm-idx="1" fill="#ffffff">
+            <path fill-rule="evenodd" d="M681,5 H701 L737,105 H717 L709.8,85 H672.2 L665,105 H645 Z M691,32.8 L678.3,68 H703.7 Z"/>
+          </g>
+          <g class="wm-char" data-wm-idx="2" fill="#ffffff">
+            <rect x="757" y="5" width="19" height="100"/>
+          </g>
+          <!-- Stepping typewriter caret -->
+          <rect id="landingTypeCaret" class="wm-caret" x="605" y="8" width="3.5" height="94" rx="1.5" fill="#ffffff"/>
+        </svg>
+        <div class="landing-wordmark-sub">APPLIED IMAGINATION</div>
+      </div>
+
+      <div class="landing-left-foot">
+        <span>© D/DOCK · Studio Panel</span>
+      </div>
+    </div>
+
+    <!-- RIGHT HALF: Matte Charcoal Rounded Login Card (Swiss Minimal) -->
+    <div class="landing-right" id="landingLoginCard">
+      <div class="landing-right-top">
+        <span class="landing-mobile-beta">D/DOCK.AI · BETA v__VERSION__</span>
+        <div class="landing-mode-links">
+          <button type="button" class="landing-link-btn hidden" id="btnLoginTabSignIn">Sign in</button>
+          <button type="button" class="landing-link-btn" id="btnLoginTabNew">Create an account</button>
+          <button type="button" class="landing-link-btn hidden" id="btnLandingRevealLogin" aria-expanded="true">Login</button>
+        </div>
+      </div>
+
+      <div class="landing-form-center">
+        <h1 class="landing-heading" id="landingFormHeading">Login</h1>
+        <div id="landingLoginErr" class="landing-err hidden"></div>
+
+        <!-- SIGN IN PANE -->
+        <div id="landingSignInPane">
+          <div class="landing-user-grid" id="landingUserGrid">
+            <div class="landing-muted-note">Loading studio profiles…</div>
+          </div>
+
+          <div class="landing-input-row">
+            <div class="landing-u-field">
+              <label for="landingProfileDisplay">Studio Profile</label>
+              <input type="text" id="landingProfileDisplay" placeholder="Select a profile above" readonly>
+              <div class="landing-field-foot">
+                <label class="landing-check-label">
+                  <input type="checkbox" id="landingRememberMe" checked>
+                  <span>Remember profile</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="landing-u-field" id="landingPinField">
+              <label for="landingLoginPin">Passcode</label>
+              <div class="landing-pass-wrap">
+                <input type="password" id="landingLoginPin" placeholder="Optional PIN…" autocomplete="current-password">
+                <button type="button" class="landing-eye-btn" id="btnToggleLoginPin" title="Show / hide passcode" aria-label="Show or hide passcode">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="landing-field-foot">
+                <button type="button" class="landing-sub-link" id="btnLandingGuest">Continue as Guest</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREATE PROFILE PANE -->
+        <div id="landingRegisterPane" class="hidden">
+          <div class="landing-input-row">
+            <div class="landing-u-field">
+              <label for="landingRegName">Name</label>
+              <input type="text" id="landingRegName" placeholder="e.g. Shane" autocomplete="name">
+            </div>
+            <div class="landing-u-field">
+              <label for="landingRegRole">Studio Role</label>
+              <input type="text" id="landingRegRole" value="Interior Architect" placeholder="Interior Architect / BIM Lead">
+            </div>
+          </div>
+
+          <div class="landing-input-row" style="margin-top:24px;">
+            <div class="landing-u-field">
+              <label for="landingRegPin">Optional Passcode (4+ chars)</label>
+              <div class="landing-pass-wrap">
+                <input type="password" id="landingRegPin" placeholder="Leave blank for 1-click sign in" autocomplete="new-password">
+                <button type="button" class="landing-eye-btn" id="btnToggleRegPin" title="Show / hide passcode" aria-label="Show or hide passcode">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="landing-field-foot">
+                <button type="button" class="landing-sub-link" id="btnLandingGuest2">Continue as Guest</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Right Floating White Circular CTA (Golden Suisse Signature) -->
+      <div class="landing-right-foot">
+        <div class="landing-foot-hint">Local Studio Session · Zero Cloud</div>
+        <button type="button" class="landing-circle-cta" id="btnLandingDoLogin">SIGN IN</button>
+        <button type="button" class="landing-circle-cta hidden" id="btnLandingDoRegister">CREATE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- My Saved Projects & Per-User History Modal -->
+<div class="cmd-backdrop hidden" id="userWorkspaceModal" role="dialog" aria-modal="true" aria-label="My Projects and History">
+  <div class="preset-modal-card" style="width:min(720px,94vw);">
+    <div class="card-head" style="margin-bottom:12px;">
+      <div>
+        <h2 class="card-title" id="uwTitle">My Studio Workspace</h2>
+        <div class="card-sub" id="uwSub">Your saved projects, per-user history, and custom studio presets</div>
+      </div>
+      <div class="row" style="gap:6px;">
+        <button type="button" class="btn btn-sm hidden" id="btnUwDeleteProfile" title="Permanently remove this local studio profile">Remove Profile</button>
+        <button type="button" class="btn btn-sm" id="btnUwSignOut">Sign Out / Landing</button>
+        <button type="button" class="btn btn-sm" id="btnUwClose">Close</button>
+      </div>
+    </div>
+
+    <div class="seg mb-12" id="uwTabSeg">
+      <button class="active" data-uw-tab="projects">Saved Projects</button>
+      <button data-uw-tab="history">My History</button>
+    </div>
+
+    <div id="uwProjectsPane">
+      <div class="qa-bulk-bar" id="uwSaveCurBar">
+        <input type="text" id="uwProjClient" placeholder="Client (e.g. JOAN / McLaren)" style="flex:1;min-width:130px;">
+        <select id="uwProjPhase" style="width:130px;">
+          <option value="Concept">Concept</option>
+          <option value="SD">Schematic (SD)</option>
+          <option value="DD">Design Dev (DD)</option>
+          <option value="FD" selected>Final Design (FD)</option>
+          <option value="Tender">Tender / Issue</option>
+        </select>
+        <input type="text" id="uwProjNotes" placeholder="Project note…" style="flex:1.4;min-width:150px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btnUwSaveCurrent">Save Active .vwx</button>
+      </div>
+      <div id="uwProjectsList"><div class="muted">Sign in to save and track your projects.</div></div>
+    </div>
+
+    <div id="uwHistoryPane" class="hidden">
+      <div class="row mb-12" style="justify-content:space-between;">
+        <select id="uwHistoryFilter" style="min-width:220px;"><option value="">All Projects</option></select>
+        <span class="badge badge-neutral num" id="uwHistoryCount">0 events</span>
+      </div>
+      <div id="uwHistoryList" style="max-height:340px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Per-Item Interactive Tutorial Slide-Over Drawer -->
+<aside class="tut-drawer" id="tutorialDrawer" aria-label="Interactive Tool Guide">
+  <div class="tut-drawer-head">
+    <div class="tut-drawer-top">
+      <div>
+        <h3 class="tut-drawer-title" id="tutDrawerTitle">Tool Guide</h3>
+        <div class="tut-drawer-sub" id="tutDrawerSub">Click any step to spotlight the control on screen</div>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnTutClose" title="Close guide (Esc)">Close</button>
+    </div>
+    <div class="seg" id="tutModeSeg">
+      <button class="active" data-tut-mode="current">This Tool</button>
+      <button data-tut-mode="all" id="btnTutAllTab">All Guides (0/12)</button>
+    </div>
+  </div>
+  <div class="tut-drawer-body" id="tutDrawerBody"></div>
+  <div class="tut-drawer-foot">
+    <button type="button" class="btn btn-sm" id="btnTutLearned">✓ Mark Learned</button>
+    <span class="muted" style="font-size:11px;">Press <span class="kbd">?</span> anytime</span>
+  </div>
+</aside>
+
+<!-- Staged Schedule -> Vectorworks Sync Diff Preview Modal -->
+<div class="cmd-backdrop hidden" id="schSyncModal" role="dialog" aria-modal="true" aria-label="Push Schedule Changes to Vectorworks">
+  <div class="preset-modal-card" style="width:min(760px,95vw);">
+    <div class="card-head" style="margin-bottom:12px;">
+      <div>
+        <h2 class="card-title">Push Schedule Changes to Vectorworks</h2>
+        <div class="card-sub" id="schSyncModalSub">Review every change before applying in 1 atomic Vectorworks Undo event</div>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnSchSyncClose">Close</button>
+    </div>
+    <div id="schSyncWarnings" class="mb-12"></div>
+    <div id="schSyncCrossRefs" class="mb-12"></div>
+    <div class="tbl-wrap" style="max-height:340px;overflow-y:auto;margin-bottom:14px;">
+      <table class="studio-tbl">
+        <thead>
+          <tr><th>Row</th><th>Field</th><th>Before</th><th>After</th><th>Vectorworks Target</th></tr>
+        </thead>
+        <tbody id="schSyncDiffBody"></tbody>
+      </table>
+    </div>
+    <div class="row" style="justify-content:space-between;align-items:center;">
+      <span class="muted" style="font-size:11.5px;">Safe: runs in 1 VW Undo event · never modifies <code>00 Existing Situation</code></span>
+      <div class="row" style="gap:8px;">
+        <button type="button" class="btn btn-sm" id="btnSchSyncCancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btnSchSyncConfirm">Apply to Vectorworks</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
