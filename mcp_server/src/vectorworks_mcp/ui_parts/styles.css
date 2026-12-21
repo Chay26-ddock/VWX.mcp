@@ -11,8 +11,8 @@
     --ink: #18181B;
     --ink-2: #3F3F46;
     --muted: #6E6E77;
-    --accent: #111111;
-    --accent-soft: #EFEFEF;
+    --accent: #D92D20;
+    --accent-soft: #FDECEA;
     --ink-on-accent: #FFFFFF;
     --green: #171717;
     --green-soft: #F0F0F0;
@@ -151,7 +151,7 @@
     color: var(--ink);
     font-weight: 600;
     border-color: var(--border);
-    box-shadow: var(--shadow-pill);
+    box-shadow: inset 3px 0 0 var(--accent), var(--shadow-pill);
   }
   .nav-item.active svg {
     stroke: var(--accent);
@@ -392,17 +392,17 @@
   .btn:active { transform: translateY(0.5px); }
   .btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary {
-    background: var(--ink);
-    border-color: var(--ink);
+    background: var(--accent);
+    border-color: var(--accent);
     color: #FFFFFF;
   }
-  .btn-primary:hover { background: #27272A; border-color: #27272A; }
+  .btn-primary:hover { background: #B42318; border-color: #B42318; }
   .btn-accent {
     background: var(--accent);
     border-color: var(--accent);
     color: #FFFFFF;
   }
-  .btn-accent:hover { background: #2E2E2E; border-color: #2E2E2E; }
+  .btn-accent:hover { background: #B42318; border-color: #B42318; }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
 
   .field {
@@ -984,9 +984,9 @@
     --ink: #F5F5F7;
     --ink-2: #DDDDE4;
     --muted: #B0B0BC;
-    --accent: #F5F5F7;
-    --accent-soft: #2E2E37;
-    --ink-on-accent: #111114;
+    --accent: #F04438;
+    --accent-soft: #3B2323;
+    --ink-on-accent: #FFFFFF;
     --green: #F0F0F4;
     --green-soft: #2C2C35;
     --amber: #E2E2EA;
@@ -1032,17 +1032,25 @@
     border-color: #646476;
     color: #FFFFFF;
   }
-  html[data-theme="dark"] .btn-primary,
-  html[data-theme="dark"] .btn-accent {
-    background: #F5F5F7;
-    color: #111114;
-    border-color: #F5F5F7;
+  html[data-theme="dark"] .btn-primary {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
   }
-  html[data-theme="dark"] .btn-primary:hover,
+  html[data-theme="dark"] .btn-primary:hover {
+    background: #D92D20;
+    color: #FFFFFF;
+    border-color: #D92D20;
+  }
+  html[data-theme="dark"] .btn-accent {
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
   html[data-theme="dark"] .btn-accent:hover {
-    background: #E0E0E6;
-    color: #111114;
-    border-color: #E0E0E6;
+    background: #D92D20;
+    color: #FFFFFF;
+    border-color: #D92D20;
   }
   html[data-theme="dark"] .btn-icon {
     color: #D4D4DC;
@@ -1087,7 +1095,7 @@
     border-color: #4B4B5B;
   }
   html[data-theme="dark"] .nav-item.active svg {
-    stroke: #FFFFFF;
+    stroke: var(--accent);
   }
   html[data-theme="dark"] .nav-beta {
     color: #C4C4D0;
@@ -1095,8 +1103,8 @@
     border-color: #3E3E4C;
   }
   html[data-theme="dark"] .nav-item.active .nav-beta {
-    color: #111114;
-    background: #E8E8EE;
+    color: #FFFFFF;
+    background: var(--accent);
   }
   html[data-theme="dark"] .seg {
     background: #141418;
@@ -1136,9 +1144,9 @@
     border-color: #454554;
   }
   html[data-theme="dark"] .filter-pill.active {
-    background: #F5F5F7;
-    border-color: #F5F5F7;
-    color: #111114;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
   }
   html[data-theme="dark"] .badge-low {
     background: #2F2F39;

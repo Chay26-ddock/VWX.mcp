@@ -121,4 +121,4 @@ If Shane asks you to refine the millwork output against a live Vectorworks templ
    export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
    /Users/shane/Desktop/SDK/vectorworks-mcp/mcp_server/.venv/bin/pytest
    ```
-   Keep `vw_runtime/*.py` Python 3.9.2 compatible and stdlib-only, and keep `web_ui_html.py` / `ui_parts/` zero-CDN and 100% pure monochrome.
+   Keep `vw_runtime/*.py` Python 3.9.2 compatible and stdlib-only, and keep `web_ui_html.py` / `ui_parts/` zero-CDN and monochrome apart from the red `--accent`.

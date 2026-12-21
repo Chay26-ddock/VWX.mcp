@@ -38,6 +38,9 @@ def test_index_html_has_no_external_cdn_dependencies():
         assert "#F9F9F8" in html
         assert "#111111" in html
         assert "#E85D44" not in html
+        # Red accent (light + dark themes)
+        assert "--accent: #D92D20;" in html
+        assert "--accent: #F04438;" in html
         assert "#18181B" in html
         assert "Drawing Statistics" in html
         assert "donutChartHost" in html
@@ -2121,7 +2124,8 @@ def test_dark_mode_high_contrast_monochrome_rules():
         html = tc.get("/").text
     assert "--surface-2:" in html
     assert "--line:" in html
-    assert "html[data-theme=\"dark\"] .btn-primary," in html
+    assert "html[data-theme=\"dark\"] .btn-primary {" in html
+    assert "html[data-theme=\"dark\"] .btn-accent {" in html
     assert "html[data-theme=\"dark\"] .switch input:checked + .switch-track::after" in html
     assert "html[data-theme=\"dark\"] .filter-pill.active" in html
     assert "html[data-theme=\"dark\"] .nav-item svg" in html
